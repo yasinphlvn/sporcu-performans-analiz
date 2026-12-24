@@ -179,8 +179,9 @@ function reportOf(rs, name) {
 YA.reportOf = reportOf;
 function out() {
   const O = $('ya-out'), h = reportOf(all.map((o, i) => ({ i, H: o.H, img: o.img, ...measure(data(o)) })), name); if (!h) { O.innerHTML = '<div class="bos"><h1>Yüksek atlama raporu</h1><p>Rapor, videodaki kareleri işaretledikçe oluşur.</p><a class="btn pri" href="#atlama">İşaretlemeye başla</a></div>'; return; }
-  O.innerHTML = `<div class="row no-p"><h2>Yüksek atlama raporu</h2><button class="btn pri" id="ya-pr">PDF olarak kaydet</button></div><p class="mut no-p">İşaretledikçe güncellenir. En az üç atlama işaretlersen sonuçlar güçlenir.</p><article class="rep">${h}</article>`;
-  $('ya-pr').onclick = async () => { const t = document.title; await shots(); document.title = `gokinetik-yuksek-atlama-raporu${name ? '-' + name : ''}`; document.body.classList.add('ya-print'); print(); setTimeout(() => { document.body.classList.remove('ya-print'); document.title = t; }, 500); }; shots();
+  O.innerHTML = `<div class="row no-p"><h2>Yüksek atlama raporu</h2><button class="btn pri" id="ya-pr">PDF olarak kaydet</button></div><p class="mut no-p">İşaretledikçe güncellenir. En az üç atlama işaretlersen sonuçlar güçlenir.</p><div id="ya-arsiv" hidden></div><article class="rep">${h}</article>`;
+  const ak = key && 'atlama:' + key; ARSIV.bolum($('ya-arsiv'), ak, async () => { await shots(); const R = O.querySelector('.rep'); return { sporcu: name || 'Adsız', brans: 'Yüksek atlama', ozet: R.querySelector('.lead')?.textContent || '', govde: R.innerHTML }; }, 15000);
+  $('ya-pr').onclick = async () => { const t = document.title; await shots(); if (ak) ARSIV.simdi(ak); document.title = `gokinetik-yuksek-atlama-raporu${name ? '-' + name : ''}`; document.body.classList.add('ya-print'); print(); setTimeout(() => { document.body.classList.remove('ya-print'); document.title = t; }, 500); }; shots();
 }
 // Kayıtlı işaretlemelerin görselleri ayrı bir oynatıcıyla arka planda hazırlanır
 let v2 = null, work = null;
