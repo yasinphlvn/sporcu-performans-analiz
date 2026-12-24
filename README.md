@@ -24,6 +24,7 @@ Hesap testleri için: `node --test`
 |---|---|
 | Video analizi | Videodan iskelet çıkarma, anlık açı ve açısal hız, hareketin evreleri, tekrar tekrar ölçüm, ortalama ± standart sapma eğrileri, hareket genişliği, sağ–sol karşılaştırması, koşuda tahmini yer tepki kuvveti, ölçüm güveni |
 | Hatalar ve düzeltme planı | Aynı nedene bağlı ölçümler tek sorunda birleşir; her sorunda kanıt karesi, neden önemli, olası nedenler, çalışma ve dozu, sayısal hedef, yeniden ölçüm zamanı ve kaynak bulunur |
+| Sporcu izleme | Sporcuyu dokunarak seçme ve yalnızca onu izleme. Kişiden emin olunmazsa izleme durur ve yeniden sorar. Kare hızı videodan ölçülür, kamera hareketi arka plandan hesaplanıp çıkarılır |
 | Yüksek atlama | Kare ve eklem işaretlemeyle son iki basışın süresi, basış ve ayrılma açıları, kalçanın çıtaya göre yüksekliği, basış uzaklığı, tavsiyeler ve PDF. Ölçek çıta ve direklerden kurulur, elde çevrilen kamerada da çalışır |
 | Testler | Sprint kuvvet–hız profili, sıçrama ve asimetri, kritik hız ve kritik güç, güreş testi, yarış bölümleri, hedef dağılımı, test güvenirliği |
 | Antrenman yükü | Süre × algılanan zorluk, monotonluk ve zorlanma |
@@ -39,6 +40,7 @@ Hesap testleri için: `node --test`
 
 ## Sınırlar
 
+- Kamera hareketinin düzeltilmesi, kameranın yerinden oynamadan çevrildiğini varsayar. Kamerayla birlikte yürünen çekimde hız ve mesafe yanıltıcı olur. En doğru sonuç sabit kamerayla alınır.
 - Ölçüm tek kameralı ve iki boyutludur. Video tabanlı diz açısında yaklaşık 5,6°, BlazePose ile durağan ölçümde 15,5° hata bildirilmiştir.
 - Güreş referansı 11 elit hafif sıklet erkekten gelir. Kadın ve genç sporcular için ayrı norm yoktur.
 - Atletizm koşu, sprint ve sıçramayı kapsar; atmalar için ölçüt yoktur.

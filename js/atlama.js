@@ -104,17 +104,11 @@ function build() {
   pointer(); addEventListener('keydown', e => { if (P.hidden || $('ya-w').hidden || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return; if (e.key === 'ArrowLeft') go(cur - 1); if (e.key === 'ArrowRight') go(cur + 1); });
 }
 const wait = (el, ev, ms = 9000) => new Promise((ok, no) => { const t = setTimeout(() => no(new Error('zaman aşımı')), ms); el.addEventListener(ev, () => { clearTimeout(t); ok(); }, { once: true }); el.addEventListener('error', () => { clearTimeout(t); no(new Error('biçim')); }, { once: true }); });
-// Kare hızı videonun kendisinden ölçülür: 60 kare/s çekimi 30 saymak süreleri bozar
-async function rate() {
-  if (!vid.requestVideoFrameCallback) return 30; const t = []; let on = true; const f = (_, m) => { t.push(m.mediaTime); if (on) vid.requestVideoFrameCallback(f); }; vid.requestVideoFrameCallback(f);
-  try { vid.playbackRate = .5; await vid.play(); await new Promise(r => setTimeout(r, 1300)); } catch { /* oynatma engellenirse varsayılan kalır */ } on = false; vid.pause(); vid.playbackRate = 1;
-  const d = t.slice(1).map((x, i) => x - t[i]).filter(x => x > .002).sort((p, q) => p - q); if (d.length < 6) return 30; const v = 1 / d[Math.floor(d.length * .3)]; return [24, 25, 30, 50, 60, 100, 120, 240].reduce((p, q) => Math.abs(q - v) < Math.abs(p - v) ? q : p);
-}
 async function open(f) {
   const m = $('ya-msg'); $('ya-w').hidden = true; m.textContent = 'Video açılıyor…';
   try { const w = wait(vid, 'loadeddata'); if (vid.src) URL.revokeObjectURL(vid.src); vid.src = URL.createObjectURL(f); await w; if (!Number.isFinite(vid.duration)) throw new Error('süre'); } catch { m.textContent = 'Bu video tarayıcıda açılmıyor. MP4 (H.264) biçiminde dene.'; return; }
   key = f.name + ':' + f.size; let old = null; try { old = JSON.parse(localStorage.getItem('gk-atlama:' + key)); } catch { /* bozuk kayıt yok sayılır */ }
-  fps = old?.fps || await rate(); cap = old?.cap || fps; L = old?.L || 4; all = old?.all?.length ? old.all.map(o => ({ ...blank(), ...o })) : [blank()]; ai = 0; a = all[0]; n = Math.max(1, Math.floor(vid.duration * fps));
+  fps = old?.fps || (await IZLE.rate(vid) || 30); cap = old?.cap || fps; L = old?.L || 4; all = old?.all?.length ? old.all.map(o => ({ ...blank(), ...o })) : [blank()]; ai = 0; a = all[0]; n = Math.max(1, Math.floor(vid.duration * fps));
   $('ya-fps').value = fps; $('ya-cap').value = cap; $('ya-l').value = L; $('ya-h').value = a.H ?? ''; $('ya-seek').max = n - 1; cv.width = vid.videoWidth; cv.height = vid.videoHeight; view = { z: 1, x: 0, y: 0 }; cur = 0; $('ya-w').hidden = false;
   m.textContent = `${esc(f.name)}: ${nf(vid.duration, 1)} s, ${fps} kare/s, ${vid.videoWidth}×${vid.videoHeight}.` + (cap < 50 ? ' Bu hızda bir kare 0,03 saniyeden uzun; basış süreleri kaba kalır. 120 veya 240 kare/s çekim önerilir.' : ''); chips(); setStep(next()); if (next() === 0) go(0); out();
 }

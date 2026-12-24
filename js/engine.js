@@ -23,13 +23,13 @@ const deriv = (x, fs) => x.map((_, i) => i === 0 ? (x[1] - x[0]) * fs : i === x.
 function angle3(a, b, c) { const u = [a[0] - b[0], a[1] - b[1]], v = [c[0] - b[0], c[1] - b[1]];
   return Math.acos(Math.max(-1, Math.min(1, (u[0] * v[0] + u[1] * v[1]) / (Math.hypot(...u) * Math.hypot(...v) || 1)))) * DEG; }
 
-// Ham kareler (piksel, y aşağı) -> metre, y yukarı, ilerleme yönü +x
+// Ham kareler (piksel, y aşağı) -> metre, y yukarı, ilerleme yönü +x. Kamera hareketliyse kareler önce ilk karenin düzlemine taşınır (frames[i].cam)
 function prepare(frames, fps, opt) {
   const n = frames.length, P = {}, vis = {};
   J.forEach((k, j) => {
     const xs = [], ys = [], v = frames.map(f => f.p ? f.p[j][2] : 0); vis[k] = mean(v);
     const good = i => frames[i].p && v[i] >= 0.3; let last = -1;
-    for (let i = 0; i < n; i++) if (good(i)) { const [x, y] = frames[i].p[j];
+    for (let i = 0; i < n; i++) if (good(i)) { const c = frames[i].cam, q = frames[i].p[j], x = c ? c[0] * q[0] - c[1] * q[1] + c[2] : q[0], y = c ? c[1] * q[0] + c[0] * q[1] + c[3] : q[1];
       if (last < 0) for (let q = 0; q < i; q++) { xs[q] = x; ys[q] = y; }
       else for (let q = last + 1; q < i; q++) { const w = (q - last) / (i - last); xs[q] = xs[last] + (x - xs[last]) * w; ys[q] = ys[last] + (y - ys[last]) * w; }
       xs[i] = x; ys[i] = y; last = i; }
@@ -51,7 +51,9 @@ function prepare(frames, fps, opt) {
   const M = {}; J.forEach(k => M[k] = { x: P[k].x.map(v => v * dir * mpp), y: P[k].y.map(v => (base - v) * mpp) });
   const mid = (a, b) => ({ x: M[a].x.map((v, i) => (v + M[b].x[i]) / 2), y: M[a].y.map((v, i) => (v + M[b].y[i]) / 2) });
   M.sh = mid('ls', 'rs'); M.hip = mid('lh', 'rh'); M.com = com(M);
-  return { sport: opt.sport, cal: !!opt.mpp, M, n, fps, mpp, dir, vis, base, H: opt.height, near: vis.lk + vis.la >= vis.rk + vis.ra ? 'l' : 'r', at };
+  // Ölçüm düzleminden i. karenin pikseline dönüş; çizimler bununla yapılır
+  const px = (x, y, i) => { const X = x / (dir * mpp), Y = base - y / mpp, c = frames[i]?.cam; if (!c) return [X, Y]; const d = c[0] * c[0] + c[1] * c[1], u = X - c[2], v = Y - c[3]; return [(c[0] * u + c[1] * v) / d, (c[0] * v - c[1] * u) / d]; };
+  return { sport: opt.sport, cal: !!opt.mpp, px, M, n, fps, mpp, dir, vis, base, H: opt.height, near: vis.lk + vis.la >= vis.rk + vis.ra ? 'l' : 'r', at };
 }
 // Ağırlık merkezi: de Leva (1996) kütle oranları, sadeleştirilmiş 2B model
 function com(M) {
@@ -175,7 +177,7 @@ function analyse(frames, fps, opt, events) {
   const R = prepare(frames, fps, opt); if (!R) return null; const C = curves(R), ev = events || detect[opt.sport](R), raw = measure[opt.sport](R, C, ev, { mass: 70, ...opt.params }), m = {};
   for (const k in raw) { const a = raw[k].map(q => q.v); if (a.length) m[k] = { v: raw[k].total ?? mean(a), sd: raw[k].total === undefined ? sd(a) : NaN, n: a.length, list: [...raw[k]] }; }
   if (m.cad) m.cad.v = 60 / mean(m.cad.list.map(q => 60 / q.v));
-  return { R, C, events: ev, m, warn: check(frames, R, opt.sport, ev, m) };
+  return { R, C, events: ev, m, warn: [...(opt.cam === 'belirsiz' ? ['Kamera hareket ediyor ve hareketi güvenle hesaplanamadı. Kamerayı sabitle ya da arkada belirgin nesneler olan bir çekim kullan.'] : []), ...check(frames, R, opt.sport, ev, m)] };
 }
 
 // ---- Performans hesapları ----
