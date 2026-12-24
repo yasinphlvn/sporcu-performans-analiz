@@ -63,4 +63,5 @@ Videolar yalnızca tarayıcıda işlenir ve hiçbir yere gönderilmez. İçerik 
 | `js/bio.js` | Evreler, ortalama eğriler, hareket genişliği, simetri, ölçüm güveni |
 | `js/coach.js` | Sorunlar, nedenleri, çalışmalar ve hedefler |
 | `js/evidence.js` | Ölçüt aralıkları ve kaynakça |
+| `js/yazilim-gl.js` | WebGL olmayan bilgisayarda videonun işlemciyle analizi |
 | `js/draw.js`, `js/app.js` | Çizim, grafikler, arayüz ve rapor |
