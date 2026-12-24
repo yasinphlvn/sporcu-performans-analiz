@@ -24,6 +24,7 @@ Hesap testleri için: `node --test`
 |---|---|
 | Video analizi | Videodan iskelet çıkarma, anlık açı ve açısal hız, hareketin evreleri, tekrar tekrar ölçüm, ortalama ± standart sapma eğrileri, hareket genişliği, sağ–sol karşılaştırması, koşuda tahmini yer tepki kuvveti, ölçüm güveni |
 | Hatalar ve düzeltme planı | Aynı nedene bağlı ölçümler tek sorunda birleşir; her sorunda kanıt karesi, neden önemli, olası nedenler, çalışma ve dozu, sayısal hedef, yeniden ölçüm zamanı ve kaynak bulunur |
+| Yüksek atlama | Kare ve eklem işaretlemeyle son iki basışın süresi, basış ve ayrılma açıları, kalçanın çıtaya göre yüksekliği, basış uzaklığı, tavsiyeler ve PDF. Ölçek çıta ve direklerden kurulur, elde çevrilen kamerada da çalışır |
 | Testler | Sprint kuvvet–hız profili, sıçrama ve asimetri, kritik hız ve kritik güç, güreş testi, yarış bölümleri, hedef dağılımı, test güvenirliği |
 | Antrenman yükü | Süre × algılanan zorluk, monotonluk ve zorlanma |
 | Rapor | Özet, evreler, hatalar, doğrular, dört haftalık plan, biyomekanik ayrıntı, tekrar tablosu, testler, ölçüm güveni, terimler ve kaynakça; HTML ve CSV indirme, yazdırma |
@@ -62,6 +63,7 @@ Videolar yalnızca tarayıcıda işlenir ve hiçbir yere gönderilmez. İçerik 
 | `js/engine.js` | Açılar, olay algılama, ölçütler |
 | `js/bio.js` | Evreler, ortalama eğriler, hareket genişliği, simetri, ölçüm güveni |
 | `js/coach.js` | Sorunlar, nedenleri, çalışmalar ve hedefler |
+| `js/atlama.js` | Yüksek atlama ölçümü, arayüzü ve raporu |
 | `js/evidence.js` | Ölçüt aralıkları ve kaynakça |
 | `js/yazilim-gl.js` | WebGL olmayan bilgisayarda videonun işlemciyle analizi |
 | `js/draw.js`, `js/app.js` | Çizim, grafikler, arayüz ve rapor |
