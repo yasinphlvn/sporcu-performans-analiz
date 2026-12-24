@@ -2,7 +2,7 @@
    ADRES boşken bölüm hiç görünmez. Adres gizli değildir: yalnız kayıt ekler ve siler, kimseye kayıt okutmaz (drive/Kod.gs). */
 (root => {
 'use strict';
-const ADRES = root.GK_ARSIV ?? '', METIN = '2026-12-24', DEPO = 'gk-arsiv';
+const ADRES = root.GK_ARSIV ?? 'https://script.google.com/macros/s/AKfycby-soITJLm9Y3EROzeaD3oQGaNjlPk_qsb5cSMNYMKTdJPNiylGDlpkDoJGo00y1bswiw/exec', METIN = '2026-12-24', DEPO = 'gk-arsiv';
 const oku = d => { try { return { onay: '', kayit: {}, ...JSON.parse(d.getItem(DEPO) || '{}') }; } catch { return { onay: '', kayit: {} }; } };
 const iz = s => { let h = 5381; for (let i = 0; i < s.length; i++) h = (h * 33 ^ s.charCodeAt(i)) >>> 0; return s.length + '.' + h; };
 // depo, gonder ve kimlik dışarıdan verilebilir; böylece hesap testleri ağsız çalışır
