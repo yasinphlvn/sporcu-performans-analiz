@@ -9,47 +9,56 @@
 <body>
 <header class="top"><div class="in">
   <div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><path class="lg1" d="M38.5 13.5a18 18 0 1 0 3.4 12.5H26"/><path class="lg2" d="M26 26 17 35"/><circle class="lg3" cx="26" cy="26" r="4.6"/></svg><div><strong>Gökinetik</strong><small>Dr. Yasin Gökşin tarafından tasarlanmıştır. Tüm kullanım hakları saklıdır.</small></div></div>
-  <nav class="tabs" id="tabs" aria-label="Bölümler"><a href="#analiz">Video analizi</a><a href="#atlama">Yüksek atlama</a><a href="#rapor">Rapor</a><a href="#performans">Testler</a><a href="#yuk">Antrenman yükü</a><a href="#kaynaklar">Bilimsel dayanak</a></nav>
+  <nav class="tabs" id="tabs" aria-label="Bölümler"><a href="#basla" data-t="basla"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5V20h-5.5v-5h-5v5H4z"/></svg><span>Başla</span></a><a href="#analiz" data-t="analiz"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM10 9l5 3-5 3z"/></svg><span>Analiz</span></a><a href="#rapor" data-t="rapor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM9 12h7M9 16h7"/></svg><span>Rapor</span></a><a href="#performans" data-t="performans"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM12 13V9M9.5 2h5"/></svg><span>Testler</span></a><a href="#yuk" data-t="yuk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-7M12 20V5M19 20v-10"/></svg><span>Antrenman</span></a><a href="#kaynaklar" data-t="kaynaklar"><span>Bilimsel dayanak</span></a></nav>
 </div></header>
 <main>
-<section id="p-analiz">
+<section id="p-basla">
+  <div class="kapak"><div class="in">
+    <div class="ks"><h1>Tekniğini videodan ölç</h1><p>Branşını seç ve videonu yükle. Eklem açılarını, hataları ve çalışma planını rapor olarak al. Videon cihazından çıkmaz.</p><div class="btns"><button class="btn pri" id="k-git">Atletizm ile başla</button><a class="btn" href="#rapor" id="k-rap">Örnek raporu gör</a></div></div>
+    <canvas id="k-cv" width="1280" height="720" role="img" aria-label="Eklem noktaları işaretli örnek sporcu"></canvas>
+  </div></div>
+  <div class="in body"><h2>Branşını seç</h2><div id="k-kart" class="kart"></div>
+    <h2 class="ara">Üç adımda rapor</h2><ol class="uc"><li><h3>Videoyu yükle</h3><p>Yandan, sabit kamerayla ve tüm vücut görünecek şekilde çek. Kare hızı ne kadar yüksekse süreler o kadar doğru çıkar.</p></li><li><h3>Sporcuyu göster</h3><p>Görüntüde sporcuya dokun, uygulama yalnızca onu izler. Yüksek atlamada kareleri ve eklemleri sen işaretlersin.</p></li><li><h3>Raporu al</h3><p>Doğruları, düzeltilecekleri ve dört haftalık çalışmayı gör. PDF olarak kaydet.</p></li></ol></div>
+</section>
+<section id="p-analiz" hidden>
   <div class="studio"><div class="in">
-    <div class="shead"><div><h1 id="a-title"></h1><p id="a-src"></p></div>
-      <div class="btns"><label class="btn pri" for="file">Video yükle</label><input id="file" type="file" accept="video/*" class="vh"><button class="btn" id="b-cam">Kamerayla kaydet</button><button class="btn" id="b-sample">Örneği göster</button></div></div>
     <div class="sports" id="sports" role="group" aria-label="Branş"></div>
-    <div id="proc" class="proc" hidden></div>
+    <div class="shead"><div><h1 id="a-title"></h1><p id="a-src"></p></div>
+      <div class="btns"><label class="btn pri" for="file">Video yükle</label><input id="file" type="file" accept="video/*" class="vh"><button class="btn" id="b-cam">Kamerayla kaydet</button><button class="btn" id="b-sample">Örneğe dön</button></div></div>
+    <div class="akis"><ol id="adim"><li>Video</li><li>Sporcu</li><li>İzleme</li><li>Sonuç</li></ol><button class="btn" id="b-kapat">Vazgeç</button></div>
     <div class="work">
       <div class="stage"><div class="cv"><canvas id="cv" width="1280" height="720" aria-label="Hareket görüntüsü"></canvas><span id="tag" class="tag"></span></div>
         <div class="tl"><div id="tracks" class="tracks"></div><input id="seek" type="range" min="0" max="100" value="0" aria-label="Kare seç"></div>
-        <div class="ctl"><button class="btn ic" id="b-prev" aria-label="Önceki kare">‹</button><button class="btn wide" id="b-play">Durdur</button><button class="btn ic" id="b-next" aria-label="Sonraki kare">›</button>
+        <div class="ctl oy"><button class="btn ic" id="b-prev" aria-label="Önceki kare">‹</button><button class="btn wide" id="b-play">Durdur</button><button class="btn ic" id="b-next" aria-label="Sonraki kare">›</button>
           <select id="speed" aria-label="Oynatma hızı"><option value="1">1×</option><option value="0.5">0,5×</option><option value="0.25" selected>0,25×</option><option value="0.1">0,1×</option></select><span id="clock" class="num"></span>
           <span class="cks"><label class="ck"><input type="checkbox" id="o-sk" checked>İskelet</label><label class="ck"><input type="checkbox" id="o-an" checked>Açılar</label><label class="ck"><input type="checkbox" id="o-tr">İz</label><label class="ck" id="l-fv"><input type="checkbox" id="o-fv" checked>Kuvvet</label></span></div>
       </div>
-      <aside class="live"><div id="now" class="now"></div><div id="lv"></div><div id="cf"></div></aside>
+      <aside class="yan"><div id="proc" class="proc" hidden></div>
+        <div class="live"><div id="now" class="now"></div><div id="lv"></div><div id="cf"></div></div>
+        <div class="ath"><label>Sporcu<input id="f-name" autocomplete="off"></label><label>Boy (cm)<input id="f-h" type="number" min="100" max="230" inputmode="numeric"></label><label>Kütle (kg)<input id="f-m" type="number" min="25" max="220" inputmode="decimal"></label><p>Uzunluklar boydan, kuvvet kütleden hesaplanır.</p></div></aside>
     </div>
     <details class="tools"><summary>Elle ölçüm ve olay düzeltme</summary>
       <div class="ctl"><button class="btn" id="t-ang" aria-pressed="false">Açı ölç (3 nokta)</button><button class="btn" id="t-len" aria-pressed="false">Mesafe ölç (2 nokta)</button><button class="btn" id="t-clr">Ölçümleri sil</button><label class="inl">Bilinen uzunluk (m)<input id="cal" type="number" step="0.01" min="0"></label><button class="btn" id="t-cal">Ölçeği son mesafeye göre ayarla</button></div>
-      <p>Olayı seç, doğru kareye git, taşı. Bütün sonuçlar hemen yeniden hesaplanır.</p><div id="evs" class="chips"></div>
+      <p>Olayı seç, görüntüde doğru kareye git, taşı. Bütün sonuçlar hemen yeniden hesaplanır.</p><div id="evs" class="chips"></div>
       <div class="ctl"><button class="btn" id="e-move">Bu kareye taşı</button><button class="btn" id="e-del">Olayı sil</button><select id="e-type" aria-label="Olay türü"></select><button class="btn" id="e-add">Bu kareye ekle</button><button class="btn" id="e-auto">Otomatik algıla</button></div></details>
-    <div class="ath"><label>Sporcu<input id="f-name" autocomplete="off"></label><label>Boy (cm)<input id="f-h" type="number" min="100" max="230" inputmode="numeric"></label><label>Kütle (kg)<input id="f-m" type="number" min="25" max="220" inputmode="decimal"></label><p>Boy ölçeği, kütle kuvvet hesabını belirler. Video yalnızca bu cihazda işlenir.</p></div>
   </div></div>
   <div class="in body">
     <div id="sum" class="sum"></div>
-    <div id="strip" class="sec"></div>
-    <div id="probs" class="sec"></div>
-    <div id="rest" class="sec"></div>
-    <div id="kin" class="sec"></div>
-    <div id="reps" class="sec"></div>
-    <div class="sec"><div class="row"><h2>Bütün ölçümler</h2><button class="btn" id="b-save">Bu analizi kaydet</button></div><div id="mt"></div><div id="cmp"></div></div>
+    <div class="alt" id="alt" role="tablist" aria-label="Sonuç bölümleri"></div>
+    <div id="g-ozet" role="tabpanel"><div id="yer" class="sec"></div><div id="strip" class="sec"></div></div>
+    <div id="g-plan" role="tabpanel"><div id="probs" class="sec"></div></div>
+    <div id="g-acilar" role="tabpanel"><div id="kin" class="sec"></div></div>
+    <div id="g-olcum" role="tabpanel"><div id="rest" class="sec"></div><div id="reps" class="sec"></div><div class="sec"><h2>Bütün ölçümler</h2><div id="mt"></div></div></div>
+    <div id="cmp"></div>
   </div>
 </section>
 <section id="p-atlama" hidden></section>
 <section id="p-performans" class="in body" hidden><div class="head"><h1 id="pf-title"></h1><p class="mut">Alanlar örnek değerlerle dolu gelir; kendi test sonuçlarını yaz, hesap anında yenilenir.</p></div><div id="pf"></div></section>
 <section id="p-yuk" class="in body" hidden></section>
-<section id="p-rapor" class="in body" hidden><div class="row head"><div><h1>Rapor</h1><p class="mut">Ekrandaki analizden ve kendi girdiğin testlerden oluşur.</p></div><div class="btns"><button class="btn pri" id="r-html">Raporu indir</button><button class="btn" id="r-print">Yazdır veya PDF</button><button class="btn" id="r-csv">Açı verisini indir (CSV)</button></div></div><p id="r-msg" class="mut" role="status"></p><article id="rep" class="rep"></article></section>
+<section id="p-rapor" class="in body" hidden><div class="row head"><div><h1>Rapor</h1><p class="mut">Ekrandaki analizden ve kendi girdiğin testlerden oluşur.</p></div><div class="btns"><button class="btn pri" id="r-print">PDF olarak kaydet</button><button class="btn" id="r-html">Dosya olarak indir (HTML)</button><button class="btn" id="r-csv">Açı verisini indir (CSV)</button></div></div><p id="r-msg" class="mut" role="status"></p><article id="rep" class="rep"></article></section>
 <section id="p-kaynaklar" class="in body" hidden></section>
 </main>
-<footer><div class="in"><p><strong>Gökinetik</strong> tıbbi tanı aracı değildir. Videolar hiçbir yere gönderilmez.</p><p>© 2026 Dr. Yasin Gökşin. Tüm kullanım hakları saklıdır.</p></div></footer>
+<footer><div class="in"><p><strong>Gökinetik</strong> tıbbi tanı aracı değildir. Videolar hiçbir yere gönderilmez.</p><p><a href="#kaynaklar">Bilimsel dayanak ve sınırlar</a></p><p>© 2026 Dr. Yasin Gökşin. Tüm kullanım hakları saklıdır.</p></div></footer>
 <script src="js/engine.js"></script><script src="js/samples.js"></script><script src="js/evidence.js"></script><script src="js/draw.js"></script><script src="js/bio.js"></script><script src="js/coach.js"></script><script src="js/yazilim-gl.js"></script>
-<script src="js/izle.js"></script><script src="js/rapor.js"></script><script src="js/atlama.js"></script><script src="js/app.js"></script>
+<script src="js/izle.js"></script><script src="js/rapor.js"></script><script src="js/basla.js"></script><script src="js/atlama.js"></script><script src="js/app.js"></script>
 </body></html>

@@ -65,6 +65,7 @@ Videolar yalnızca tarayıcıda işlenir ve hiçbir yere gönderilmez. İçerik 
 | `js/engine.js` | Açılar, olay algılama, ölçütler |
 | `js/bio.js` | Evreler, ortalama eğriler, hareket genişliği, simetri, ölçüm güveni |
 | `js/coach.js` | Sorunlar, nedenleri, çalışmalar ve hedefler |
+| `js/basla.js` | Başlangıç sayfasının ve branş kartlarının örnek görselleri |
 | `js/rapor.js` | Bütün branşların ortak rapor düzeni ve grafikleri |
 | `js/atlama.js` | Yüksek atlama ölçümü, arayüzü ve raporu |
 | `js/evidence.js` | Ölçüt aralıkları ve kaynakça |
