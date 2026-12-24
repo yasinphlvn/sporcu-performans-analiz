@@ -2,7 +2,7 @@
 <html lang="tr"><head><meta charset="utf-8">
 <title>Gökinetik | Hareket ve biyomekanik analizi</title>
 <meta name="description" content="Videodan biyomekanik analiz: atletizm, yüksek atlama, güreş, okçuluk, yüzme ve bisiklet. Evreler, eklem açıları, hatalar, düzeltme çalışmaları ve kaynaklı rapor. Tarayıcıda çalışır, videon cihazından çıkmaz.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' blob:; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' blob: data:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' blob:; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' blob: data: https://script.google.com https://script.googleusercontent.com">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0c2529">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap">
 <link rel="icon" href="icon.svg"><link rel="stylesheet" href="app.css"></head>
@@ -55,10 +55,10 @@
 <section id="p-atlama" hidden></section>
 <section id="p-performans" class="in body" hidden><div class="head"><h1 id="pf-title"></h1><p class="mut">Alanlar örnek değerlerle dolu gelir; kendi test sonuçlarını yaz, hesap anında yenilenir.</p></div><div id="pf"></div></section>
 <section id="p-yuk" class="in body" hidden></section>
-<section id="p-rapor" class="in body" hidden><div class="row head"><div><h1>Rapor</h1><p class="mut">Ekrandaki analizden ve kendi girdiğin testlerden oluşur.</p></div><div class="btns"><button class="btn pri" id="r-print">PDF olarak kaydet</button><button class="btn" id="r-html">Dosya olarak indir (HTML)</button><button class="btn" id="r-csv">Açı verisini indir (CSV)</button></div></div><p id="r-msg" class="mut" role="status"></p><article id="rep" class="rep"></article></section>
+<section id="p-rapor" class="in body" hidden><div class="row head"><div><h1>Rapor</h1><p class="mut">Ekrandaki analizden ve kendi girdiğin testlerden oluşur.</p></div><div class="btns"><button class="btn pri" id="r-print">PDF olarak kaydet</button><button class="btn" id="r-html">Dosya olarak indir (HTML)</button><button class="btn" id="r-csv">Açı verisini indir (CSV)</button></div></div><p id="r-msg" class="mut" role="status"></p><div id="r-arsiv" hidden></div><article id="rep" class="rep"></article></section>
 <section id="p-kaynaklar" class="in body" hidden></section>
 </main>
-<footer><div class="in"><p><strong>Gökinetik</strong> tıbbi tanı aracı değildir. Videolar hiçbir yere gönderilmez.</p><p><a href="#kaynaklar">Bilimsel dayanak ve sınırlar</a></p><p>© 2026 Dr. Yasin Gökşin. Tüm kullanım hakları saklıdır.</p></div></footer>
+<footer><div class="in"><p><strong>Gökinetik</strong> tıbbi tanı aracı değildir. Videolar hiçbir yere gönderilmez; rapor yalnızca onay verirsen arşive kaydedilir.</p><p><a href="#kaynaklar">Bilimsel dayanak ve sınırlar</a></p><p>© 2026 Dr. Yasin Gökşin. Tüm kullanım hakları saklıdır.</p></div></footer>
 <script src="js/engine.js"></script><script src="js/samples.js"></script><script src="js/evidence.js"></script><script src="js/draw.js"></script><script src="js/bio.js"></script><script src="js/coach.js"></script><script src="js/yazilim-gl.js"></script>
-<script src="js/izle.js"></script><script src="js/rapor.js"></script><script src="js/basla.js"></script><script src="js/atlama.js"></script><script src="js/app.js"></script>
+<script src="js/izle.js"></script><script src="js/rapor.js"></script><script src="js/arsiv.js"></script><script src="js/basla.js"></script><script src="js/atlama.js"></script><script src="js/app.js"></script>
 </body></html>

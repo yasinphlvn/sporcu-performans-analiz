@@ -52,7 +52,7 @@ Hesap testleri için: `node --test`
 
 ## Gizlilik
 
-Videolar yalnızca tarayıcıda işlenir ve hiçbir yere gönderilmez. İçerik güvenliği kuralı veri bağlantılarını uygulamanın kendi adresiyle sınırlar. Dışarıdan yalnızca Google Fonts yazı tipi yüklenir.
+Videolar yalnızca tarayıcıda işlenir ve hiçbir yere gönderilmez. Kullanıcı onay verirse rapor (içindeki video kareleriyle) ve açı verisi yöneticinin Google Drive arşivine kaydedilir; kullanıcı kaydını uygulamadan silebilir. Kurulumu [drive/KURULUM.md](drive/KURULUM.md) anlatır. İçerik güvenliği kuralı veri bağlantılarını uygulamanın kendi adresi ve bu arşivle sınırlar. Dışarıdan yalnızca Google Fonts yazı tipi yüklenir.
 
 ## Üçüncü taraf bileşenler
 
@@ -68,6 +68,7 @@ Videolar yalnızca tarayıcıda işlenir ve hiçbir yere gönderilmez. İçerik 
 | `js/basla.js` | Başlangıç sayfasının ve branş kartlarının örnek görselleri |
 | `js/rapor.js` | Bütün branşların ortak rapor düzeni ve grafikleri |
 | `js/atlama.js` | Yüksek atlama ölçümü, arayüzü ve raporu |
+| `js/arsiv.js`, `drive/Kod.gs` | Onaylı raporların yöneticinin Drive arşivine kaydı |
 | `js/evidence.js` | Ölçüt aralıkları ve kaynakça |
 | `js/yazilim-gl.js` | WebGL olmayan bilgisayarda videonun işlemciyle analizi |
 | `js/draw.js`, `js/app.js` | Çizim, grafikler, arayüz ve rapor |
