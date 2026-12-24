@@ -1,44 +1,53 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8">
-<title>Yasin Gökşin Performans Analizi</title>
-<meta name="claude:search" content="Yasin Gökşin markalı sporcu analiz uygulaması. Atletizm, güreş, okçuluk, yüzme ve bisiklette videodan iskelet çıkarır, eklem açılarını ve tekniği ölçer, performans testlerini ve antrenman yükünü hesaplar, kaynaklı rapor üretir. Beyaz zemin, tartan kırmızısı üst bant. Hareket analizi, biyomekanik, Kinovea benzeri araç.">
+<title>Gökinetik | Hareket ve biyomekanik analizi</title>
+<meta name="description" content="Videodan biyomekanik analiz: atletizm, güreş, okçuluk, yüzme ve bisiklet. Evreler, eklem açıları, hatalar, düzeltme çalışmaları ve kaynaklı rapor. Tarayıcıda çalışır, videon cihazından çıkmaz.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' blob:; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' blob: data:">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0c2529">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap">
 <link rel="icon" href="icon.svg"><link rel="stylesheet" href="app.css"></head>
 <body>
-<header class="top"><svg class="lanes" viewBox="0 0 600 200" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"></svg>
-  <div class="in"><div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 40 20 22 11 8M20 22h10" /><path d="M40 15a12 12 0 1 0 1 14h-9"/></svg><div><h1>Yasin Gökşin</h1><p>Performans analizi</p></div></div>
-  <div class="ath"><label>Sporcu<input id="f-name" autocomplete="off"></label><label>Boy (cm)<input id="f-h" type="number" min="100" max="230" inputmode="numeric"></label><label>Kütle (kg)<input id="f-m" type="number" min="25" max="220" inputmode="decimal"></label></div></div>
-  <div class="in sports" id="sports" role="group" aria-label="Branş"></div>
-</header>
-<nav class="tabs" id="tabs" aria-label="Bölümler"><a href="#analiz">Hareket ve teknik</a><a href="#performans">Performans testleri</a><a href="#yuk">Antrenman yükü</a><a href="#rapor">Rapor</a><a href="#kaynaklar">Bilimsel dayanak</a></nav>
+<header class="top"><div class="in">
+  <div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><path class="lg1" d="M38.5 13.5a18 18 0 1 0 3.4 12.5H26"/><path class="lg2" d="M26 26 17 35"/><circle class="lg3" cx="26" cy="26" r="4.6"/></svg><div><strong>Gökinetik</strong><small>Dr. Yasin Gökşin tarafından tasarlanmıştır. Tüm kullanım hakları saklıdır.</small></div></div>
+  <nav class="tabs" id="tabs" aria-label="Bölümler"><a href="#analiz">Video analizi</a><a href="#rapor">Rapor</a><a href="#performans">Testler</a><a href="#yuk">Antrenman yükü</a><a href="#kaynaklar">Bilimsel dayanak</a></nav>
+</div></header>
 <main>
 <section id="p-analiz">
-  <div class="row head"><div><h2 id="a-title"></h2><p class="mut" id="a-src"></p></div>
-    <div class="btns"><label class="btn pri" for="file">Video yükle</label><input id="file" type="file" accept="video/*" class="vh"><button class="btn" id="b-cam">Kamerayla kaydet</button><button class="btn" id="b-sample">Örneği göster</button></div></div>
-  <div id="proc" class="proc" hidden></div>
-  <div class="work">
-    <div class="stage"><div class="cv"><canvas id="cv" width="1280" height="720" aria-label="Hareket görüntüsü"></canvas><span id="tag" class="tag"></span></div>
-      <input id="seek" type="range" min="0" max="100" value="0" aria-label="Kare seç"><div id="marks" class="marks"></div>
-      <div class="ctl"><button class="btn ic" id="b-prev" aria-label="Önceki kare">‹</button><button class="btn pri" id="b-play">Durdur</button><button class="btn ic" id="b-next" aria-label="Sonraki kare">›</button>
-        <select id="speed" aria-label="Oynatma hızı"><option value="1">1×</option><option value="0.5">0,5×</option><option value="0.25" selected>0,25×</option><option value="0.1">0,1×</option></select><span id="clock" class="num"></span>
-        <label class="ck"><input type="checkbox" id="o-sk" checked>İskelet</label><label class="ck"><input type="checkbox" id="o-an" checked>Açılar</label><label class="ck"><input type="checkbox" id="o-tr">İz</label></div>
-      <details class="tools"><summary>Elle ölçüm ve olay düzeltme</summary>
-        <div class="ctl"><button class="btn" id="t-ang" aria-pressed="false">Açı ölç (3 nokta)</button><button class="btn" id="t-len" aria-pressed="false">Mesafe ölç (2 nokta)</button><button class="btn" id="t-clr">Ölçümleri sil</button><label class="inl">Bilinen uzunluk (m)<input id="cal" type="number" step="0.01" min="0"></label><button class="btn" id="t-cal">Ölçeği son mesafeye göre ayarla</button></div>
-        <p class="mut">Olayı seç, doğru kareye git, taşı. Ölçütler hemen yeniden hesaplanır.</p><div id="evs" class="chips"></div>
-        <div class="ctl"><button class="btn" id="e-move">Bu kareye taşı</button><button class="btn" id="e-del">Olayı sil</button><select id="e-type" aria-label="Olay türü"></select><button class="btn" id="e-add">Bu kareye ekle</button><button class="btn" id="e-auto">Otomatik algıla</button></div></details>
+  <div class="studio"><div class="in">
+    <div class="shead"><div><h1 id="a-title"></h1><p id="a-src"></p></div>
+      <div class="btns"><label class="btn pri" for="file">Video yükle</label><input id="file" type="file" accept="video/*" class="vh"><button class="btn" id="b-cam">Kamerayla kaydet</button><button class="btn" id="b-sample">Örneği göster</button></div></div>
+    <div class="sports" id="sports" role="group" aria-label="Branş"></div>
+    <div id="proc" class="proc" hidden></div>
+    <div class="work">
+      <div class="stage"><div class="cv"><canvas id="cv" width="1280" height="720" aria-label="Hareket görüntüsü"></canvas><span id="tag" class="tag"></span></div>
+        <div class="tl"><div id="tracks" class="tracks"></div><input id="seek" type="range" min="0" max="100" value="0" aria-label="Kare seç"></div>
+        <div class="ctl"><button class="btn ic" id="b-prev" aria-label="Önceki kare">‹</button><button class="btn wide" id="b-play">Durdur</button><button class="btn ic" id="b-next" aria-label="Sonraki kare">›</button>
+          <select id="speed" aria-label="Oynatma hızı"><option value="1">1×</option><option value="0.5">0,5×</option><option value="0.25" selected>0,25×</option><option value="0.1">0,1×</option></select><span id="clock" class="num"></span>
+          <span class="cks"><label class="ck"><input type="checkbox" id="o-sk" checked>İskelet</label><label class="ck"><input type="checkbox" id="o-an" checked>Açılar</label><label class="ck"><input type="checkbox" id="o-tr">İz</label><label class="ck" id="l-fv"><input type="checkbox" id="o-fv" checked>Kuvvet</label></span></div>
+      </div>
+      <aside class="live"><div id="now" class="now"></div><div id="lv"></div><div id="cf"></div></aside>
     </div>
-    <aside class="find"><div id="sum" class="sum"></div><div id="finds"></div></aside>
+    <details class="tools"><summary>Elle ölçüm ve olay düzeltme</summary>
+      <div class="ctl"><button class="btn" id="t-ang" aria-pressed="false">Açı ölç (3 nokta)</button><button class="btn" id="t-len" aria-pressed="false">Mesafe ölç (2 nokta)</button><button class="btn" id="t-clr">Ölçümleri sil</button><label class="inl">Bilinen uzunluk (m)<input id="cal" type="number" step="0.01" min="0"></label><button class="btn" id="t-cal">Ölçeği son mesafeye göre ayarla</button></div>
+      <p>Olayı seç, doğru kareye git, taşı. Bütün sonuçlar hemen yeniden hesaplanır.</p><div id="evs" class="chips"></div>
+      <div class="ctl"><button class="btn" id="e-move">Bu kareye taşı</button><button class="btn" id="e-del">Olayı sil</button><select id="e-type" aria-label="Olay türü"></select><button class="btn" id="e-add">Bu kareye ekle</button><button class="btn" id="e-auto">Otomatik algıla</button></div></details>
+    <div class="ath"><label>Sporcu<input id="f-name" autocomplete="off"></label><label>Boy (cm)<input id="f-h" type="number" min="100" max="230" inputmode="numeric"></label><label>Kütle (kg)<input id="f-m" type="number" min="25" max="220" inputmode="decimal"></label><p>Boy ölçeği, kütle kuvvet hesabını belirler. Video yalnızca bu cihazda işlenir.</p></div>
+  </div></div>
+  <div class="in body">
+    <div id="sum" class="sum"></div>
+    <div id="strip" class="sec"></div>
+    <div id="probs" class="sec"></div>
+    <div id="rest" class="sec"></div>
+    <div id="kin" class="sec"></div>
+    <div id="reps" class="sec"></div>
+    <div class="sec"><div class="row"><h2>Bütün ölçümler</h2><button class="btn" id="b-save">Bu analizi kaydet</button></div><div id="mt"></div><div id="cmp"></div></div>
   </div>
-  <div class="card"><div class="row"><h3>Eklem açıları</h3><select id="curve" aria-label="Eklem"></select></div><div id="c-ang" class="chart"></div></div>
-  <div class="card"><div class="row"><h3>Ölçülen değerler</h3><button class="btn" id="b-save">Bu analizi kaydet</button></div><div id="mt"></div><div id="cmp"></div></div>
 </section>
-<section id="p-performans" hidden><div class="row head"><div><h2 id="pf-title"></h2><p class="mut">Alanlar örnek değerlerle dolu gelir; kendi test sonuçlarını yaz, hesap anında yenilenir.</p></div></div><div id="pf"></div></section>
-<section id="p-yuk" hidden></section>
-<section id="p-rapor" hidden><div class="row head"><div><h2>Rapor</h2><p class="mut">Ekrandaki analizden ve test girişlerinden oluşur.</p></div><div class="btns"><button class="btn pri" id="r-html">Raporu indir</button><button class="btn" id="r-print">Yazdır veya PDF</button><button class="btn" id="r-csv">Açı verisini indir (CSV)</button></div></div><p id="r-msg" class="mut" role="status"></p><article id="rep" class="rep"></article></section>
-<section id="p-kaynaklar" hidden></section>
+<section id="p-performans" class="in body" hidden><div class="head"><h1 id="pf-title"></h1><p class="mut">Alanlar örnek değerlerle dolu gelir; kendi test sonuçlarını yaz, hesap anında yenilenir.</p></div><div id="pf"></div></section>
+<section id="p-yuk" class="in body" hidden></section>
+<section id="p-rapor" class="in body" hidden><div class="row head"><div><h1>Rapor</h1><p class="mut">Ekrandaki analizden ve kendi girdiğin testlerden oluşur.</p></div><div class="btns"><button class="btn pri" id="r-html">Raporu indir</button><button class="btn" id="r-print">Yazdır veya PDF</button><button class="btn" id="r-csv">Açı verisini indir (CSV)</button></div></div><p id="r-msg" class="mut" role="status"></p><article id="rep" class="rep"></article></section>
+<section id="p-kaynaklar" class="in body" hidden></section>
 </main>
-<footer><p>Yasin Gökşin Performans Analizi. Videolar yalnızca bu cihazda işlenir, hiçbir yere gönderilmez. Tıbbi tanı aracı değildir.</p></footer>
-<script src="js/engine.js"></script><script src="js/samples.js"></script><script src="js/evidence.js"></script><script src="js/draw.js"></script><script src="js/app.js"></script>
+<footer><div class="in"><p><strong>Gökinetik</strong> tıbbi tanı aracı değildir. Videolar hiçbir yere gönderilmez.</p><p>© 2026 Dr. Yasin Gökşin. Tüm kullanım hakları saklıdır.</p></div></footer>
+<script src="js/engine.js"></script><script src="js/samples.js"></script><script src="js/evidence.js"></script><script src="js/draw.js"></script><script src="js/bio.js"></script><script src="js/coach.js"></script><script src="js/app.js"></script>
 </body></html>

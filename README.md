@@ -1,10 +1,14 @@
-# Yasin Gökşin Performans Analizi
+# Gökinetik
+
+Dr. Yasin Gökşin tarafından tasarlanmıştır. Tüm kullanım hakları saklıdır.
+
+**Uygulamayı aç: https://yasinphlvn.github.io/sporcu-performans-analiz/** Kurulum ve hesap gerekmez.
 
 Atletizm, güreş, okçuluk, yüzme ve bisiklet için tarayıcıda çalışan hareket, teknik ve performans analizi uygulaması.
 
-## Çalıştırma
+## Kendi bilgisayarında çalıştırma
 
-Kurulum ya da derleme gerekmez. Klasörü herhangi bir yerel sunucuyla aç:
+Derleme gerekmez. Klasörü herhangi bir yerel sunucuyla aç:
 
 ```bash
 python3 -m http.server 8000
@@ -18,17 +22,18 @@ Hesap testleri için: `node --test`
 
 | Bölüm | İçerik |
 |---|---|
-| Hareket ve teknik | Videodan iskelet çıkarma, eklem açıları, olay algılama, elle açı ve mesafe ölçümü, kayıtlı analizleri karşılaştırma |
-| Performans testleri | Sprint kuvvet–hız profili, sıçrama ve asimetri, kritik hız ve kritik güç, güreş testi, yarış bölümleri, hedef dağılımı, test güvenirliği |
+| Video analizi | Videodan iskelet çıkarma, anlık açı ve açısal hız, hareketin evreleri, tekrar tekrar ölçüm, ortalama ± standart sapma eğrileri, hareket genişliği, sağ–sol karşılaştırması, koşuda tahmini yer tepki kuvveti, ölçüm güveni |
+| Hatalar ve düzeltme planı | Aynı nedene bağlı ölçümler tek sorunda birleşir; her sorunda kanıt karesi, neden önemli, olası nedenler, çalışma ve dozu, sayısal hedef, yeniden ölçüm zamanı ve kaynak bulunur |
+| Testler | Sprint kuvvet–hız profili, sıçrama ve asimetri, kritik hız ve kritik güç, güreş testi, yarış bölümleri, hedef dağılımı, test güvenirliği |
 | Antrenman yükü | Süre × algılanan zorluk, monotonluk ve zorlanma |
-| Rapor | Doğrular, hatalar, öneriler, grafikler ve kaynakça; HTML ve CSV indirme, yazdırma |
+| Rapor | Özet, evreler, hatalar, doğrular, dört haftalık plan, biyomekanik ayrıntı, tekrar tablosu, testler, ölçüm güveni, terimler ve kaynakça; HTML ve CSV indirme, yazdırma |
 | Bilimsel dayanak | Her ölçütün referansı, dayanağın türü ve kaynağı |
 
 ## Hükümler nasıl verilir?
 
 - Her ölçüt bir yayına bağlıdır. Sayısal aralık doğrudan yayından gelmiyorsa uygulama bunu “çalışma varsayımı” ya da “antrenörlük uzlaşısı” olarak yazar.
 - Ölçüm hatası içindeki farklar “sınırda” sayılır.
-- Kayıt beklenen harekete benzemiyorsa (yanlış kamera açısı, az adım, olası olmayan sıklık) hüküm verilmez, nedeni yazılır.
+- Kayıt beklenen harekete benzemiyorsa (yanlış kamera açısı, az adım, olası olmayan sıklık) hüküm ve ölçüm değeri verilmez, nedeni yazılır.
 - Toplam puan ve sakatlık tahmini verilmez.
 
 ## Sınırlar
@@ -36,8 +41,10 @@ Hesap testleri için: `node --test`
 - Ölçüm tek kameralı ve iki boyutludur. Video tabanlı diz açısında yaklaşık 5,6°, BlazePose ile durağan ölçümde 15,5° hata bildirilmiştir.
 - Güreş referansı 11 elit hafif sıklet erkekten gelir. Kadın ve genç sporcular için ayrı norm yoktur.
 - Atletizm koşu, sprint ve sıçramayı kapsar; atmalar için ölçüt yoktur.
-- Kaynakların üçü tam metin, diğerleri özet olarak okundu. Uygulamadaki kaynakçada tam metin okunanlar işaretlidir.
+- Kaynakların dördü (Folland 2017, Fukuchi 2017, Yamashita 2020, Francino 2022) tam metin, diğerleri özet olarak okundu.
 - Açılıştaki hareketler modelle üretilmiş örnek veridir, gerçek bir sporcuya ait değildir.
+- Koşudaki kuvvet değerleri temas ve uçuş süresinden hesaplanan tahmindir (Morin ve ark. 2005); kuvvet platformu ölçümü değildir.
+- Gerçek sporcu videolarıyla geçerlik çalışması yapılmadı.
 - Tıbbi tanı aracı değildir.
 
 ## Gizlilik
@@ -47,3 +54,13 @@ Videolar yalnızca tarayıcıda işlenir ve hiçbir yere gönderilmez. İçerik 
 ## Üçüncü taraf bileşenler
 
 `vendor/` klasöründeki MediaPipe tasks-vision 1.5.0 ve Pose Landmarker Full modeli Google’a aittir ve [Apache-2.0](vendor/MEDIAPIPE-LICENSE.txt) lisanslıdır. Başka bir projeden kod alınmadı. İncelenen açık kaynak projeler uygulamanın “Bilimsel dayanak” bölümünde listelenir.
+
+## Dosyalar
+
+| Dosya | Görevi |
+|---|---|
+| `js/engine.js` | Açılar, olay algılama, ölçütler |
+| `js/bio.js` | Evreler, ortalama eğriler, hareket genişliği, simetri, ölçüm güveni |
+| `js/coach.js` | Sorunlar, nedenleri, çalışmalar ve hedefler |
+| `js/evidence.js` | Ölçüt aralıkları ve kaynakça |
+| `js/draw.js`, `js/app.js` | Çizim, grafikler, arayüz ve rapor |

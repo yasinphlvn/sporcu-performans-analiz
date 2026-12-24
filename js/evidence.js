@@ -37,7 +37,24 @@ const REF = {
   impel: ['Impellizzeri ve ark.', 2020, 'Acute:chronic workload ratio: conceptual issues and fundamental pitfalls', 'Int J Sports Physiol Perform', '10.1123/ijspp.2019-0864', 'Akut:kronik yük oranının sakatlık riskini azaltmak için kullanımını destekleyen kanıt yok.', 0],
   hopkins: ['Hopkins', 2000, 'Measures of reliability in sports medicine and science', 'Sports Med', '10.2165/00007256-200030010-00001', 'Tekrarlı ölçümde tipik hata ve değişim katsayısı, bireysel değişimi yorumlamanın temelidir.', 0],
   stenum: ['Stenum ve ark.', 2021, 'Two-dimensional video-based analysis of human gait using pose estimation', 'PLoS Comput Biol', '10.1371/journal.pcbi.1008935', 'OpenPose, yürüyüş. Ortalama mutlak hata: kalça 4,0°, diz 5,6°, ayak bileği 7,4°; zaman ölçütlerinde 0,02 s.', 0],
-  yue: ['Yue ve ark.', 2026, 'Validation of single-camera MediaPipe BlazePose for knee joint angle measurement across multiple functional tasks', 'JMIR Rehabil Assist Technol', '10.2196/102399', '15 yetişkin. BlazePose Heavy, durağan diz açısında 15,5° hata (RMSE). Klinik gonyometrenin yerini tutmaz.', 0]
+  yue: ['Yue ve ark.', 2026, 'Validation of single-camera MediaPipe BlazePose for knee joint angle measurement across multiple functional tasks', 'JMIR Rehabil Assist Technol', '10.2196/102399', '15 yetişkin. BlazePose Heavy, durağan diz açısında 15,5° hata (RMSE). Klinik gonyometrenin yerini tutmaz.', 0],
+  fukuchi: ['Fukuchi ve ark.', 2017, 'A public dataset of running biomechanics and the effects of running speed on lower extremity kinematics and kinetics', 'PeerJ', '10.7717/peerj.3298', '28 koşucu, koşu bandı, 2,5–3,5–4,5 m/s. Hız arttıkça adım uzunluğu, sıklık, diz ve kalça bükülmesi artıyor. Uygulamadaki hıza göre koşu normlarının kaynağı.', 1],
+  morin: ['Morin ve ark.', 2005, 'A simple method for measuring stiffness during running', 'J Appl Biomech', '10.1123/jab.21.2.167', 'Kütle, hız, bacak boyu, uçuş ve temas süresinden bacak sertliği ve dikey kuvvet; kuvvet platformundan farkı %0,67–6,93.', 0],
+  doyle: ['Doyle ve ark.', 2022, 'The effectiveness of gait retraining on running kinematics, kinetics, performance, pain, and injury in distance runners: a systematic review with meta-analysis', 'J Orthop Sports Phys Ther', '10.2519/jospt.2022.10585', '19 deneme, 673 koşucu. Adım sıklığı eğitimi sıklığı artırıyor, dikey yüklenme hızını düşürüyor; performans değişmedi.', 0],
+  anderson: ['Anderson ve ark.', 2022, 'What is the effect of changing running step rate on injury, performance and biomechanics? A systematic review and meta-analysis', 'Sports Med Open', '10.1186/s40798-022-00504-0', '37 çalışma. Daha yüksek sıklık adım uzunluğunu, diz bükülmesini ve frenleme impulsunu azaltıyor; sakatlık ve performans için kanıt yetersiz.', 0],
+  blagrove: ['Blagrove ve ark.', 2018, 'Effects of strength training on the physiological determinants of middle- and long-distance running performance: a systematic review', 'Sports Med', '10.1007/s40279-017-0835-7', '24 çalışma. Haftada 2–3 kuvvet seansı koşu ekonomisini %2–8 iyileştiriyor.', 0],
+  cieslinski: ['Cieśliński ve ark.', 2021, 'Identification of success factors in elite wrestlers: an exploratory study', 'PLoS One', '10.1371/journal.pone.0247565', '168 elit güreşçi. Anaerobik güç, kuvvette devamlılık ve tepki süresi başarıyla ilişkili etkenler arasında.', 0],
+  ma: ['Ma ve ark.', 2026, 'Does set configuration influence long-term adaptations to complex training in national-level wrestlers? A volume-matched randomized trial', 'PeerJ', '10.7717/peerj.21438', '16 üst düzey güreşçi, 8 hafta. Haftada 2 seans, %70–85 1TM karmaşık antrenman squat kuvvetini artırdı; küme dizilimi üstün değildi.', 0],
+  beinabaji: ['Beinabaji ve ark.', 2025, 'Double-leg attack vs. arm-drag: examining muscle synergy consistency between elite and sub-elite freestyle wrestlers', 'J Biomech', '10.1016/j.jbiomech.2025.112637', '34 genç güreşçi. Elit grubun üst ekstremite kas sinerjileri çift dalışta daha tutarlıydı.', 0],
+  zamparo: ['Zamparo ve ark.', 2009, 'Active and passive drag: the role of trunk incline', 'Eur J Appl Physiol', '10.1007/s00421-009-1007-8', '0,6–1,4 m/s. Hıza göre düzeltilmiş sürüklenme temelde ön kesit alanına bağlı; gövde eğimi de hızla birlikte azalıyor.', 0],
+  kadi: ['Kadi ve ark.', 2025, 'Role of kicking action in front crawl: the inter-relationships between swimming velocity, hand propulsive force and trunk inclination', 'Sports Biomech', '10.1080/14763141.2024.2303361', '7 erkek yüzücü. Altı vuruşlu ayak vuruşu düşük hızlarda gövde eğimini azaltıyor, aynı hıza daha az el kuvvetiyle ulaşılıyor.', 0],
+  mccabe15: ['McCabe ve ark.', 2015, 'Upper limb kinematic differences between breathing and non-breathing conditions in front crawl sprint swimming', 'J Biomech', '10.1016/j.jbiomech.2015.09.012', '10 erkek yüzücü. Nefes alırken hız %3 düşüyor, itişte dirsek hareketi %38 küçülüyor; itişi dirseği daha çok açarak uzatmak öneriliyor.', 0],
+  yanai: ['Yanai ve Hay', 2000, 'Shoulder impingement in front-crawl swimming: II. Analysis of stroking technique', 'Med Sci Sports Exerc', '10.1097/00005768-200001000-00006', 'Omuz sıkışması kulaç süresinin ortalama %24,8’inde görüldü; çekişte kolun fazla içe dönmesi ve geç dışa dönmesi riskli teknik özellikler.', 0],
+  muniz: ['Muniz-Pardos ve ark.', 2019, 'Swim-specific resistance training: a systematic review', 'J Strength Cond Res', '10.1519/JSC.0000000000003256', '25 çalışma. Su içi yüzmeye özgü güç çalışması en uygun yöntem olarak bulundu; yüzmeye özgü kara kuvveti de performansı geliştirebiliyor.', 0],
+  ferrer12: ['Ferrer-Roca ve ark.', 2012, 'Influence of saddle height on lower limb kinematics in well-trained cyclists: static vs. dynamic evaluation in bike fitting', 'J Strength Cond Res', '10.1519/JSC.0b013e318245c09d', 'Pedal çevirirken iki boyutlu video ile ölçülen diz bükülmesi için önerilen aralık 30–40°.', 0],
+  bini21: ['Bini', 2021, 'Influence of saddle height in 3D knee loads commuter cyclists: a statistical parametric mapping analysis', 'J Sports Sci', '10.1080/02640414.2020.1816289', '10 rekreasyonel bisikletçi. Diz açısını ±10° değiştiren sele yükseklikleri, krankın yaklaşık 70–160° bölümünde diz kapağı kuvvetini artırdı.', 0],
+  ronn15: ['Rønnestad ve ark.', 2015, 'Strength training improves performance and pedaling characteristics in elite cyclists', 'Scand J Med Sci Sports', '10.1111/sms.12257', '25 haftalık ağır kuvvet antrenmanı 40 dakikalık ortalama gücü artırdı.', 0],
+  ronn10: ['Rønnestad ve ark.', 2010, 'In-season strength maintenance training increases well-trained cyclists’ performance', 'Eur J Appl Physiol', '10.1007/s00421-010-1622-4', '12 bisikletçi. Hazırlıkta haftada 2, sezonda haftada 1 ağır kuvvet seansı kuvveti korudu ve performansı artırdı.', 0]
 };
 const T = { deg: [5.6, 15.5] };
 // [ad, birim, ondalık, alt, üst, dayanak, tolerans[yumuşak, güçlü], kaynaklar, neden, {ok, low, high} açıklama + öneri]
@@ -51,15 +68,31 @@ const M = {
     asym: ['Sağ–sol adım süresi farkı', '%', 1, 0, 5, 'uygulama', [3, 10], ['bishop'], 'Asimetrinin performansa etkisi branşa göre değişir; tek ölçümle karar verme.', { ok: 'Sağ–sol adım süreleri benzer.', high: ['Sağ ve sol adım süreleri belirgin farklı.', 'Tek bacak kuvvet ve sıçrama testiyle doğrula.'] }],
     cad: ['Adım sıklığı', 'adım/dk', 0, null, null, 'bilgi', null, ['heider'], 'Herkes için tek doğru değer yok. Uzun adım varsa hedef, kendi değerinin %5–10 üzeridir.', {}],
     gct: ['Yerde kalma süresi', 'ms', 0, null, null, 'bilgi', null, ['folland'], 'Daha kısa temas daha iyi performansla ilişkili. 100 kare/sn altında yalnızca kaba tahmindir.', {}],
+    vel: ['Koşu hızı', 'm/s', 2, null, null, 'bilgi', null, ['fukuchi'], 'Girilmediyse destekteki ayağın pelvise göre hızından hesaplanır. Bütün koşu normları hıza bağlıdır.', {}],
+    stepLen: ['Adım uzunluğu', 'm', 2, null, null, 'bilgi', null, ['fukuchi', 'heider'], 'Hız ile sıklığın sonucudur; tek başına iyi ya da kötü değildir.', {}],
+    flight: ['Uçuş süresi', 'ms', 0, null, null, 'bilgi', null, ['morin'], 'İki temas arasında iki ayağın da havada olduğu süre.', {}],
+    fmax: ['Tahmini en büyük dikey kuvvet', 'x VA', 2, null, null, 'bilgi', null, ['morin'], 'Vücut ağırlığının katı. Yay-kütle modelinden hesaplanır, kuvvet platformu ölçümü değildir.', {}],
+    kleg: ['Tahmini bacak sertliği', 'kN/m', 1, null, null, 'bilgi', null, ['morin'], 'Bacağın yay gibi davranma düzeyi. Kendi önceki değerinle, aynı hızda karşılaştır.', {}],
+    kvert: ['Tahmini dikey sertlik', 'kN/m', 1, null, null, 'bilgi', null, ['morin'], 'Ağırlık merkezinin destekte ne kadar az alçaldığını yansıtır.', {}],
+    foot: ['Temasta ayak açısı', '°', 0, null, null, 'bilgi', null, ['wille'], 'Artı değer topuğun, eksi değer ön ayağın önce indiğini gösterir. Tek doğru iniş biçimi yoktur.', {}],
+    kneeSw: ['Savuruşta en büyük diz bükülmesi', '°', 0, null, null, 'bilgi', null, ['fukuchi'], 'Hız arttıkça artar; daha çok bükülen bacak daha kolay savrulur.', {}],
+    hipExt: ['En büyük kalça açılması', '°', 0, null, null, 'bilgi', null, ['fukuchi'], 'Uyluğun gövde hattının gerisine geçtiği açı. Videoda gövdeye göre ölçülür, pelvise göre ölçen laboratuvar değerinden farklı çıkar.', {}],
     kneeTD: ['Temasta diz bükülmesi', '°', 0, null, null, 'bilgi', null, ['wille'], 'Temas duruşu, desteğin ilerisindeki yüklenmeyi etkiler.', {}]
   },
   gures: {
     hipEnd: ['Temasta kalça yüksekliği', 'x boy', 2, .24, .40, 'kaynak', [0, .08], ['yamashita'], 'Elitlerde 0,32, elit olmayanlarda 0,24 (boya oranı).', { ok: 'Kalça temasta elit aralıkta.', low: ['Kalça temasta elit aralığın altına düşüyor.', 'Seviye değiştirirken dizlerin üstünde kal; arka ayakla itişi sürdürerek penetrasyon adımı çalış.'], high: ['Kalça elit aralığın üzerinde.', 'Seviye değişimini biraz derinleştir.'] }],
     comEnd: ['Temasta ağırlık merkezi yüksekliği', 'x boy', 2, .30, .36, 'kaynak', [0, .03], ['yamashita'], 'Elitlerde 0,33, elit olmayanlarda 0,28 (boya oranı).', { ok: 'Ağırlık merkezi temasta elit aralıkta.', low: ['Temasta fazla alçalıyorsun; zemine verilen dikey kuvvet ve denge azalabilir.', 'Dalışı aşağı değil ileri yönlendir; arka ayak itişini erkene al.'], high: ['Ağırlık merkezi yüksek kalıyor.', 'Hücumdan önce seviye değişimini tamamla.'] }],
-    comStart: ['Başlangıç duruşu yüksekliği', 'x boy', 2, .42, .45, 'kaynak', [0, .018], ['yamashita'], 'İki grupta da yaklaşık 0,43; gruplar arası fark yok.', { ok: 'Duruş yüksekliği çalışmadaki aralıkta.', high: ['Duruş çalışmadaki güreşçilerden daha yüksek.', 'Dizleri biraz daha bük; seviye değişimi mesafesi kısalır.'], low: ['Duruş çalışmadaki güreşçilerden daha alçak.', 'Hareketliliğini koruduğundan emin ol.'] }],
+    comStart: ['Başlangıç duruşu yüksekliği', 'x boy', 2, .42, .45, 'kaynak', [.01, .03], ['yamashita'], 'İki grupta da yaklaşık 0,43; gruplar arası fark yok.', { ok: 'Duruş yüksekliği çalışmadaki aralıkta.', high: ['Duruş çalışmadaki güreşçilerden daha yüksek.', 'Dizleri biraz daha bük; seviye değişimi mesafesi kısalır.'], low: ['Duruş çalışmadaki güreşçilerden daha alçak.', 'Hareketliliğini koruduğundan emin ol.'] }],
     vPeak: ['Üst gövde en yüksek ileri hızı', 'm/s', 2, 2.27, null, 'kaynak', [0, .23], ['yamashita'], 'Elitlerde 2,50 ± 0,23 m/s. Tepe hız gruplar arasında farklı değildi; erken hızlanma farklıydı.', { ok: 'Tepe hız elit aralıkta.', low: ['Üst gövde ileri hızı elit aralığın altında.', 'Arka ayaktan patlayıcı itiş, dirençli penetrasyon adımı ve alt ekstremite güç çalışması ekle.'] }],
-    dur: ['Hücum süresi', 's', 2, null, .48, 'kaynak', [0, .05], ['yamashita'], 'Elitlerde 0,43 ± 0,05 s. Süre rakibe uzaklıkla da uzar.', { ok: 'Hücum süresi elit aralıkta.', high: ['Hücum elit aralıktan uzun sürüyor.', 'Mesafeyi hazırlık adımıyla kısalt, sonra dal.'] }],
+    dur: ['Hücum süresi', 's', 2, null, .48, 'kaynak', [.02, .07], ['yamashita'], 'Elitlerde 0,43 ± 0,05 s. Süre rakibe uzaklıkla da uzar.', { ok: 'Hücum süresi elit aralıkta.', high: ['Hücum elit aralıktan uzun sürüyor.', 'Mesafeyi hazırlık adımıyla kısalt, sonra dal.'] }],
     v25: ['0,25. saniyede ileri hız', 'm/s', 2, null, null, 'bilgi', null, ['yamashita'], 'Elitleri ayıran bölüm 0,20–0,30 s arasıdır. Kendi değerini takip et.', {}],
+    v20: ['0,20. saniyede ileri hız', 'm/s', 2, null, null, 'bilgi', null, ['yamashita'], 'Elitlerin öne geçtiği pencerenin başı.', {}],
+    v30: ['0,30. saniyede ileri hız', 'm/s', 2, null, null, 'bilgi', null, ['yamashita'], 'Elitlerin öne geçtiği pencerenin sonu.', {}],
+    tPeak: ['Tepe hıza ulaşma süresi', 's', 2, null, null, 'bilgi', null, ['yamashita'], 'Erken tepe, itişin erken başladığını gösterir.', {}],
+    drop: ['Ağırlık merkezinin alçalması', 'cm', 0, null, null, 'bilgi', null, ['yamashita'], 'Çalışmada ortalamalar arası fark: elitlerde yaklaşık 17 cm, elit olmayanlarda 24 cm.', {}],
+    kneeTrail: ['Temasta arka diz bükülmesi', '°', 0, null, null, 'bilgi', null, ['yamashita'], 'Küçük değer, arka bacağın itişi tamamladığını gösterir.', {}],
+    kneeLead: ['Temasta ön diz bükülmesi', '°', 0, null, null, 'bilgi', null, ['yamashita'], 'Eklem açılarında elit ve elit olmayan arasında fark bulunmadı; yalnız izlemek içindir.', {}],
+    trunkEnd: ['Temasta gövde öne eğimi', '°', 0, null, null, 'bilgi', null, ['yamashita'], 'Baş yukarıda, sırt düz kalacak biçimde izlenir.', {}],
     disp: ['Üst gövde ileri yer değiştirmesi', 'm', 2, null, null, 'bilgi', null, ['yamashita'], 'Çalışmada iki grupta da 0,42 m; rakibe uzaklığı yansıtır.', {}]
   },
   okculuk: {
@@ -70,20 +103,34 @@ const M = {
     bowSway: ['Yay eli salınımı (bırakış öncesi 1 s)', 'mm/s', 0, null, null, 'bilgi', null, ['sarro'], 'Düşük puanlı atışlarda yay yolu daha uzundu. Atışlarını birbiriyle karşılaştır.', {}],
     hipSway: ['Kalça salınımı (bırakış öncesi 1 s)', 'mm/s', 0, null, null, 'bilgi', null, ['spratford', 'sarro'], 'Video ölçümü basınç merkezi ölçümüyle aynı şey değildir; yayın değerleriyle doğrudan kıyaslanmaz.', {}],
     post: ['Bırakış sonrası kalça salınımı', 'mm/s', 0, null, null, 'bilgi', null, ['spratford'], 'Elitlerde bırakış sonrası düşük salınım hızı daha iyi atışı öngördü.', {}],
+    holdCV: ['Nişan süresi değişkenliği', '%', 0, null, null, 'bilgi', null, ['vendrame'], 'Atıştan atışa nişan süresinin değişim katsayısı. Küçük değer ritmin oturduğunu gösterir.', {}],
+    bowArm: ['Yay kolu dirsek bükülmesi', '°', 0, null, null, 'bilgi', null, ['vendrame'], 'Atıştan atışa aynı kalması, mutlak değerinden önemlidir.', {}],
+    drop: ['Bırakışta yay elinin düşmesi', 'cm', 1, null, null, 'bilgi', null, ['sarro', 'spratford'], 'Bırakıştan sonraki 0,25 saniyede yay elinin alçalması.', {}],
     hold: ['Tam çekişte bekleme', 's', 1, null, null, 'bilgi', null, ['vendrame'], 'Süreden çok atıştan atışa tutarlılığı izle.', {}]
   },
   yuzme: {
-    body: ['Gövdenin su yüzeyiyle açısı', '°', 0, -3, 8, 'uygulama', T.deg, ['costill'], 'Daha yatay gövde ön kesit alanını küçültür. Sayısal eşik bu uygulamanın varsayımıdır.', { ok: 'Gövde yataya yakın.', high: ['Kalça ve bacaklar batıyor.', 'Bakışı aşağı al, göğse hafif bas; yan ayak ve streamline drilleri ekle.'], low: ['Omuzlar kalçadan alçakta.', 'Baş konumunu ve ölçümü kontrol et.'] }],
+    body: ['Gövdenin su yüzeyiyle açısı', '°', 0, -3, 8, 'yon', T.deg, ['zamparo', 'kadi'], 'Gövde eğimi arttıkça ön kesit alanı ve sürüklenme büyür. Sayısal eşik bu uygulamanın varsayımıdır.', { ok: 'Gövde yataya yakın.', high: ['Kalça ve bacaklar batıyor.', 'Bakışı aşağı al, göğse hafif bas; yan ayak ve streamline drilleri ekle.'], low: ['Omuzlar kalçadan alçakta.', 'Baş konumunu ve ölçümü kontrol et.'] }],
     pull: ['Çekiş ortasında dirsek açısı', '°', 0, 90, 125, 'uygulama', T.deg, ['chollet'], 'El omuz hizasının altından geçerken üst kol–ön kol açısı. Sayısal eşik antrenörlük uzlaşısıdır.', { ok: 'Çekişte dirsek açısı uygun.', high: ['Kol çekişte fazla düz.', 'Yüksek dirsek yakalama ve kürek drilleri çalış.'], low: ['Dirsek fazla bükülü; el gövdeye yaklaşıyor.', 'Çekiş yolunu hafifçe aç.'] }],
+    idc: ['Kol koordinasyonu (IdC, yaklaşık)', '%', 1, null, null, 'bilgi', null, ['chollet', 'seifert'], 'Eksi değer iki itiş arasında boşluk, artı değer üst üste binme demektir. Evreler videodan otomatik bulunur; elle işaretlenen yöntemin yaklaşığıdır.', {}],
+    glide: ['Uzanma ve yakalama payı', '%', 0, null, null, 'bilgi', null, ['chollet'], 'Döngünün itiş üretmeyen ön bölümü.', {}],
+    pullT: ['Çekiş payı', '%', 0, null, null, 'bilgi', null, ['chollet'], 'Elin yakalamadan omuz altına kadar geçen süresi.', {}],
+    pushT: ['İtiş payı', '%', 0, null, null, 'bilgi', null, ['chollet', 'mccabe15'], 'Elin omuz altından itiş sonuna kadar geçen süresi.', {}],
+    reach: ['Öne uzanma', '% boy', 0, null, null, 'bilgi', null, ['mccabe15'], 'Elin omzun ne kadar önüne ulaştığı, boya oranı.', {}],
+    recT: ['Toparlanma payı', '%', 0, null, null, 'bilgi', null, ['chollet'], 'Kolun suyun üstünden öne dönüşü.', {}],
+    kick: ['Döngü başına ayak vuruşu', 'vuruş', 1, null, null, 'bilgi', null, ['kadi'], 'Altı vuruşlu düzen gövde eğimini ve sürüklenmeyi düşürebilir.', {}],
+    kickAmp: ['Ayak vuruş genişliği', 'cm', 0, null, null, 'bilgi', null, ['kadi'], 'Ayak bileğinin dikey hareket genişliği.', {}],
     sr: ['Kulaç sıklığı', 'döngü/dk', 1, null, null, 'bilgi', null, ['seifert'], 'Hız arttıkça sıklık yükselir, kulaç uzunluğu düşer.', {}],
     sl: ['Kulaç uzunluğu', 'm/döngü', 2, null, null, 'bilgi', null, ['costill'], 'Orta mesafe performansının en iyi tek öngörücüsüydü (r = 0,88). Yüzme hızı girişinden hesaplanır.', {}],
     si: ['Kulaç indeksi', 'm²/s', 2, null, null, 'bilgi', null, ['costill'], 'Hız × kulaç uzunluğu. Aynı mesafede kendi gelişimini izlemek için kullan.', {}]
   },
   bisiklet: {
-    kneeBDC: ['Alt ölü noktada diz bükülmesi', '°', 0, 25, 30, 'kaynak', T.deg, ['bini11', 'bini22', 'ferrer'], 'Sele yüksekliğinin ana göstergesi. Pedal çevirirken ölçülen değer duruş ölçümünden büyük çıkabilir.', { ok: 'Sele yüksekliği önerilen diz açısını veriyor.', high: ['Diz alt noktada fazla bükülü; sele alçak görünüyor.', 'Seleyi 3–5 mm’lik adımlarla yükselt ve yeniden ölç.'], low: ['Diz alt noktada fazla açık; sele yüksek görünüyor.', 'Seleyi 3–5 mm’lik adımlarla indir; kalça sallanmasını kontrol et.'] }],
+    kneeBDC: ['Alt ölü noktada diz bükülmesi', '°', 0, 30, 40, 'kaynak', T.deg, ['ferrer12', 'bini22', 'bini11'], 'Sele yüksekliğinin ana göstergesi. Aralık, pedal çevirirken yapılan iki boyutlu video ölçümü içindir; dururken ölçülen 25–30° ile karıştırma.', { ok: 'Sele yüksekliği önerilen diz açısını veriyor.', high: ['Diz alt noktada fazla bükülü; sele alçak görünüyor.', 'Seleyi 3–5 mm’lik adımlarla yükselt ve yeniden ölç.'], low: ['Diz alt noktada fazla açık; sele yüksek görünüyor.', 'Seleyi 3–5 mm’lik adımlarla indir; kalça sallanmasını kontrol et.'] }],
     rpm: ['Kadans', 'dev/dk', 0, 80, 100, 'kaynak*', [3, 25], ['vercr', 'hansen'], 'Deneyimlilerin kısa sürüşte seçtiği aralık. En ekonomik kadans daha düşüktür (55–65).', { ok: 'Kadans deneyimli bisikletçilerin seçtiği aralıkta.', low: ['Kadans deneyimlilerin seçtiği aralığın altında.', 'Uzun, sakin sürüşte bu bir hata değildir; yüksek güçte kısa yüksek kadans tekrarları dene.'], high: ['Kadans aralığın üzerinde.', 'Düşük–orta şiddette daha ağır vites daha ekonomik olabilir.'] }],
     kneeTDC: ['Üst ölü noktada diz bükülmesi', '°', 0, null, null, 'bilgi', null, ['bini22'], 'Sele alçaldıkça artar.', {}],
     hipTDC: ['Üst noktada gövde–uyluk açısı', '°', 0, null, null, 'bilgi', null, ['bini22'], 'Açı daraldıkça alçak sürüş pozisyonunu sürdürmek zorlaşabilir.', {}],
+    kneeFwd: ['90° krankta diz–pedal uzaklığı', 'cm', 1, null, null, 'bilgi', null, ['bini22'], 'Artı değer dizin pedal ekseninin önünde olduğunu gösterir. Pedal ekseni ayaktan tahmin edilir; antrenörlük göstergesidir.', {}],
+    rock: ['Kalçanın dikey oynaması', 'mm', 0, null, null, 'bilgi', null, ['bini22'], 'Belirgin oynama selenin yüksek olabileceğini düşündürür.', {}],
+    elbow: ['Dirsek bükülmesi', '°', 0, null, null, 'bilgi', null, ['bini22'], 'Hafif bükülü dirsek sarsıntıyı gidona iletmez.', {}],
     torso: ['Gövdenin yatayla açısı', '°', 0, null, null, 'bilgi', null, ['bini22'], 'Aerodinami ile konfor arasında tercih; tek doğru değer yok.', {}],
     ankle: ['Ayak bileği hareket genişliği', '°', 0, null, null, 'bilgi', null, ['stenum'], 'Video ölçümünde en zayıf eklem ayak bileğidir (ortalama hata 7,4°).', {}]
   }
@@ -95,9 +142,12 @@ const SPORT = {
   yuzme: { ad: 'Yüzme', hareket: 'Serbest stil', cekim: 'Yandan su altı kamera en iyisi. Köpük ve yansıma iskeleti bozar; bozulursa açı aracını elle kullan.' },
   bisiklet: { ad: 'Bisiklet', hareket: 'Pedal çevirme', cekim: 'Sabit trainerda, tam yandan; kamera kalça yüksekliğinde. Kameraya yakın bacak ölçülür.' }
 };
+// Hıza göre koşu normu (Fukuchi 2017; ortalama, SS). Hızlar arasında doğrusal ara değer alınır, aralık dışına taşınmaz.
+const NORM = { v: [2.5, 3.5, 4.5], q: { cad: [[161.6, 9.3], [171.4, 10.5], [183.5, 13.4]], stepLen: [[.93, .055], [1.23, .075], [1.48, .1]], kneeSw: [[93.5, 10.4], [108.7, 10.7], [119.1, 10.4]] } };
+function norms(v) { if (!(v >= 2.3 && v <= 4.7)) return null; const x = Math.max(2.5, Math.min(4.5, v)), i = x < 3.5 ? 0 : 1, f = x - NORM.v[i]; return Object.fromEntries(Object.entries(NORM.q).map(([k, a]) => [k, [0, 1].map(j => a[i][j] + (a[i + 1][j] - a[i][j]) * f)])); }
 // Hüküm: ok | near (ölçüm hatası içinde) | dev (olası sapma) | bad (belirgin sapma) | info
 function judge(sport, id, val) {
-  const [ad, birim, on, lo, hi, dayanak, tol, refs, neden, msg] = M[sport][id], o = { id, ad, birim, on, lo, hi, dayanak, refs, neden, v: val.v, sd: val.sd, n: val.n, st: 'info', text: '', tip: '' };
+  const [ad, birim, on, lo, hi, dayanak, tol, refs, neden, msg] = M[sport][id], o = { id, ad, birim, on, lo, hi, dayanak, refs, neden, v: val.v, sd: val.sd, n: val.n, list: val.list || [], st: 'info', text: '', tip: '' };
   if (dayanak === 'bilgi') return o; const d = lo !== null && val.v < lo ? lo - val.v : hi !== null && val.v > hi ? val.v - hi : 0;
   if (!d) { o.st = 'ok'; o.text = msg.ok; return o; } const m = msg[val.v < (lo === null ? -Infinity : lo) ? 'low' : 'high'] || ['Aralık dışında.', '']; o.text = m[0]; o.tip = m[1]; o.d = d;
   o.st = d <= tol[0] ? 'near' : d > tol[1] && dayanak === 'kaynak' ? 'bad' : 'dev'; if (o.st === 'near') o.text += ' Fark ölçüm hatası içinde, kesin hüküm verilmez.'; return o;
@@ -116,5 +166,5 @@ const PROJ = [
   ['GoldenCheetah/GoldenCheetah', 'GPL-3.0', 'Fikir: kritik güç ve güç–süre eğrisi.'],
   ['mpbozentka/Swingstr', 'MIT', 'Fikir: iki denemeyi karşılaştırma.']
 ];
-root.EV = { REF, M, SPORT, judge, PROJ };
+root.EV = { REF, M, SPORT, judge, norms, PROJ };
 })(typeof window !== 'undefined' ? window : globalThis);

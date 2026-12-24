@@ -51,7 +51,7 @@ function prepare(frames, fps, opt) {
   const M = {}; J.forEach(k => M[k] = { x: P[k].x.map(v => v * dir * mpp), y: P[k].y.map(v => (base - v) * mpp) });
   const mid = (a, b) => ({ x: M[a].x.map((v, i) => (v + M[b].x[i]) / 2), y: M[a].y.map((v, i) => (v + M[b].y[i]) / 2) });
   M.sh = mid('ls', 'rs'); M.hip = mid('lh', 'rh'); M.com = com(M);
-  return { M, n, fps, mpp, dir, vis, base, H: opt.height, near: vis.lk + vis.la >= vis.rk + vis.ra ? 'l' : 'r', at };
+  return { sport: opt.sport, cal: !!opt.mpp, M, n, fps, mpp, dir, vis, base, H: opt.height, near: vis.lk + vis.la >= vis.rk + vis.ra ? 'l' : 'r', at };
 }
 // Ağırlık merkezi: de Leva (1996) kütle oranları, sadeleştirilmiş 2B model
 function com(M) {
@@ -65,6 +65,8 @@ const flex = (M, a, b, c) => M[a].x.map((_, i) => 180 - angle3(pt(M, a, i), pt(M
 function curves(R) {
   const { M } = R, c = {};
   for (const s of ['l', 'r']) { c[s + 'Diz'] = flex(M, s + 'h', s + 'k', s + 'a'); c[s + 'Kalca'] = flex(M, s + 's', s + 'h', s + 'k'); c[s + 'Dirsek'] = flex(M, s + 's', s + 'e', s + 'w'); c[s + 'Bilek'] = M.nose.x.map((_, i) => angle3(pt(M, s + 'k', i), pt(M, s + 'a', i), pt(M, s + 't', i))); }
+  // Koşuda kalça açısı işaretlidir: uyluk gövde hattının gerisindeyse eksi (ekstansiyon)
+  if (R.sport === 'atletizm') for (const s of ['l', 'r']) c[s + 'Kalca'] = M.sh.x.map((_, i) => { const t = Math.atan2(M[s + 'k'].x[i] - M[s + 'h'].x[i], M[s + 'h'].y[i] - M[s + 'k'].y[i]) * DEG, g = Math.atan2(M.sh.x[i] - M.hip.x[i], M.sh.y[i] - M.hip.y[i]) * DEG; return ((t + g + 540) % 360) - 180; });
   c.govde = M.sh.x.map((v, i) => Math.atan2(v - M.hip.x[i], M.sh.y[i] - M.hip.y[i]) * DEG);
   return c;
 }
@@ -95,33 +97,63 @@ const deriv2 = (x, fs, i) => i === 0 || i === x.length - 1 ? 0 : (x[i + 1] - x[i
 const drawSide = R => { const e = s => median(R.M[s + 'w'].x.map((v, i) => v - R.M.sh.x[i])); return e('l') > e('r') ? 'r' : 'l'; };
 const path = (o, a, b) => { let L = 0; for (let i = a + 1; i < b; i++) L += Math.hypot(o.x[i] - o.x[i - 1], o.y[i] - o.y[i - 1]); return L; };
 
+// Tekrar listesi: her değer kendi karesi (at), tarafı ve ait olduğu tekrarla (rep) saklanır
+const L = () => { const a = []; a.add = (v, i, side, rep = i) => { if (Number.isFinite(v)) a.push({ v, i, s: side || '', r: rep }); return a; }; return a; };
+const one = (v, i = 0, s) => L().add(v, i, s);
+const argmax = (x, a, b) => { let k = a; for (let i = a; i <= b && i < x.length; i++) if (x[i] > x[k]) k = i; return k; };
+const argmin = (x, a, b) => { let k = a; for (let i = a; i <= b && i < x.length; i++) if (x[i] < x[k]) k = i; return k; };
+const by = (ev, type, side) => ev.filter(e => e.type === type && (!side || e.side === side)).sort((a, b) => a.i - b.i);
+// Kulaç döngüsünün evreleri: uzanma -> yakalama -> çekiş (omuz altı) -> itiş sonu -> toparlanma -> uzanma
+function strokes(R, ev) {
+  const { M, fps } = R, out = [];
+  for (const s of ['l', 'r']) { const e = by(ev, 'uzanma', s).map(k => k.i), rel = M[s + 'w'].x.map((v, i) => v - M[s + 's'].x[i]), v = deriv(rel, fps);
+    for (let q = 1; q < e.length; q++) { const a = e[q - 1], b = e[q]; let p = -1; for (let i = a + 1; i < b; i++) if (rel[i - 1] > 0 && rel[i] <= 0 && M[s + 'w'].y[i] < M[s + 's'].y[i]) { p = i; break; } if (p < 0) continue;
+      const x = argmin(rel, p, b), top = Math.min(...v.slice(a, x + 1)); let c = a; while (c < p && v[c] > .3 * top) c++; out.push({ s, a, c, p, x, t: argmax(M[s + 'w'].y, x, b), b }); } }
+  return out.sort((a, b) => a.a - b.a);
+}
+// Krank açısı (0 = üst ölü nokta, 90 = önde): ayak bileği yörüngesinin merkezine göre
+function crank(R) { const a = R.M[R.near + 'a'], cx = (quant(a.x, .02) + quant(a.x, .98)) / 2, cy = (quant(a.y, .02) + quant(a.y, .98)) / 2; return a.x.map((x, i) => (Math.atan2(x - cx, a.y[i] - cy) * DEG + 360) % 360); }
+
 const measure = {
-  atletizm(R, C, ev) { const { M, fps, H } = R, td = ev.filter(e => e.type === 'temas').sort((a, b) => a.i - b.i), m = {}; if (!td.length) return m;
-    const L = .491 * H, sk = [], ov = [], kt = [], ks = [], os = [], gc = [];
-    for (const e of td) { const s = e.side, i = e.i; sk.push(Math.atan2(M[s + 'a'].x[i] - M[s + 'k'].x[i], M[s + 'k'].y[i] - M[s + 'a'].y[i]) * DEG); ov.push((M[s + 'a'].x[i] - M.com.x[i]) / L * 100); kt.push(C[s + 'Diz'][i]);
-      const off = ev.filter(o => o.type === 'kalkis' && o.side === s && o.i > i).sort((a, b) => a.i - b.i)[0]; if (off && (off.i - i) / fps < .6) { ks.push(Math.max(...C[s + 'Diz'].slice(i, off.i + 1))); const hy = M.hip.y.slice(i, off.i + 1); os.push((Math.max(...hy) - Math.min(...hy)) / H * 100); gc.push((off.i - i) / fps * 1000); } }
-    Object.assign(m, { shank: sk, over: ov, kneeTD: kt, kneeMax: ks, osc: os, gct: gc, trunk: [mean(C.govde)] });
-    const st = [], bySide = { l: [], r: [] }; for (let q = 1; q < td.length; q++) if (td[q].side !== td[q - 1].side) { const d = (td[q].i - td[q - 1].i) / fps; st.push(60 / d); bySide[td[q].side].push(d); }
-    if (st.length) m.cad = [60 / mean(st.map(v => 60 / v))]; if (bySide.l.length && bySide.r.length) { const a = mean(bySide.l), b = mean(bySide.r); m.asym = [Math.abs(a - b) / Math.max(a, b) * 100]; }
+  atletizm(R, C, ev, prm) { const { M, fps, H } = R, td = by(ev, 'temas'), m = {}; if (!td.length) return m;
+    const LEG = .491 * H, k = {}; for (const q of ['shank', 'over', 'kneeTD', 'kneeMax', 'osc', 'gct', 'foot', 'vel', 'flight', 'stepLen', 'fmax', 'kleg', 'kvert', 'kneeSw', 'hipExt', 'cad']) k[q] = L();
+    for (const [n, e] of td.entries()) { const s = e.side, i = e.i, r = i;
+      k.shank.add(Math.atan2(M[s + 'a'].x[i] - M[s + 'k'].x[i], M[s + 'k'].y[i] - M[s + 'a'].y[i]) * DEG, i, s); k.over.add((M[s + 'a'].x[i] - M.com.x[i]) / LEG * 100, i, s); k.kneeTD.add(C[s + 'Diz'][i], i, s); k.foot.add(Math.atan2(M[s + 't'].y[i] - M[s + 'he'].y[i], M[s + 't'].x[i] - M[s + 'he'].x[i]) * DEG, i, s);
+      const nx = td[n + 1], step = nx && nx.side !== s ? (nx.i - i) / fps : NaN; if (step > 0) k.cad.add(60 / step, i, s);
+      const same = td.find(o => o.side === s && o.i > i), off = by(ev, 'kalkis', s).find(o => o.i > i && (!same || o.i < same.i)); if (!off || (off.i - i) / fps >= .6) continue;
+      const tc = (off.i - i) / fps, j = argmax(C[s + 'Diz'], i, off.i); k.kneeMax.add(C[s + 'Diz'][j], j, s, r); const hy = M.hip.y.slice(i, off.i + 1); k.osc.add((Math.max(...hy) - Math.min(...hy)) / H * 100, j, s, r); k.gct.add(tc * 1000, i, s, r);
+      // Hız: destekteki ayak yere sabittir, pelvis onun üzerinden bu hızla geçer (koşu bandında da geçerli)
+      const a = i + Math.round((off.i - i) * .2), b = i + Math.round((off.i - i) * .8), t = [], x = []; for (let q = a; q <= b; q++) { t.push(q / fps); x.push(M.hip.x[q] - M[s + 'a'].x[q]); } const v = prm.speed > 0 ? prm.speed : t.length > 2 ? linreg(t, x).slope : NaN; k.vel.add(v, i, s, r);
+      if (same) { const w = argmax(C[s + 'Diz'], off.i, same.i); k.kneeSw.add(C[s + 'Diz'][w], w, s, r); const h = argmin(C[s + 'Kalca'], i, same.i); k.hipExt.add(-C[s + 'Kalca'][h], h, s, r); }
+      if (step > 0) { const tf = step - tc; k.flight.add(tf * 1000, off.i, s, r); k.stepLen.add(v * step, i, s, r);
+        // Yay-kütle modeli, Morin ve ark. 2005: yalnız temas ve uçuş süresi, hız, bacak boyu ve kütle
+        if (tf > 0 && v > 0) { const F = G * Math.PI / 2 * (tf / tc + 1), dy = F * tc * tc / (Math.PI ** 2) - G * tc * tc / 8, l0 = .53 * H, q = l0 * l0 - (v * tc / 2) ** 2, dl = q > 0 ? l0 - Math.sqrt(q) + dy : NaN; k.fmax.add(F / G, j, s, r); if (dy > 0) k.kvert.add(F * prm.mass / dy / 1000, j, s, r); if (dl > 0) k.kleg.add(F * prm.mass / dl / 1000, j, s, r); } } }
+    Object.assign(m, k); m.trunk = one(mean(C.govde), td[0].i); const S = f => mean(k.cad.filter(q => q.s === f).map(q => 60 / q.v)), a = S('l'), b = S('r'); if (a && b) m.asym = one(Math.abs(a - b) / Math.max(a, b) * 100, td[0].i);
     return m; },
-  gures(R, C, ev) { const { M, fps, H } = R, a = ev.find(e => e.type === 'baslangic'), b = ev.find(e => e.type === 'bitis'); if (!a || !b || b.i <= a.i) return {}; const v = deriv(M.sh.x, fps), q = Math.min(R.n - 1, a.i + Math.round(.25 * fps));
-    return { dur: [(b.i - a.i) / fps], comStart: [M.com.y[a.i] / H], comEnd: [M.com.y[b.i] / H], hipEnd: [M.hip.y[b.i] / H], vPeak: [Math.max(...v.slice(a.i, b.i + 1))], v25: [v[q]], disp: [M.sh.x[b.i] - M.sh.x[a.i]] }; },
-  okculuk(R, C, ev) { const { M, fps } = R, d = drawSide(R), b = d === 'l' ? 'r' : 'l', rel = ev.filter(e => e.type === 'birakis').sort((x, y) => x.i - y.i), m = {}; if (!rel.length) return m;
-    const o = { hipSway: [], bowSway: [], post: [], elbow: [], tilt: [], lean: [], hold: [], ax: [], ay: [] };
-    for (const e of rel) { const g = Math.round(.06 * fps), i1 = e.i - g, i0 = Math.max(0, i1 - Math.round(fps)), an = ev.filter(k => k.type === 'ankraj' && k.i < e.i).sort((x, y) => y.i - x.i)[0], T = (i1 - i0) / fps, av = f => mean(M.nose.x.slice(i0, i1).map((_, k) => f(i0 + k)));
-      o.hipSway.push(path(M.hip, i0, i1) / T * 1000); o.bowSway.push(path(M[b + 'w'], i0, i1) / T * 1000); const p1 = Math.min(R.n, e.i + Math.round(.5 * fps)); o.post.push(path(M.hip, e.i, p1) / ((p1 - e.i) / fps) * 1000);
-      o.elbow.push(av(i => { const w = pt(M, d + 'w', i), l = pt(M, d + 'e', i), t = pt(M, b + 'w', i); return (Math.atan2(l[1] - w[1], w[0] - l[0]) - Math.atan2(w[1] - t[1], t[0] - w[0])) * DEG; }));
-      o.tilt.push(av(i => Math.atan2(M[b + 's'].y[i] - M[d + 's'].y[i], M[b + 's'].x[i] - M[d + 's'].x[i]) * DEG)); o.lean.push(av(i => C.govde[i])); if (an) o.hold.push((e.i - an.i) / fps);
-      o.ax.push(av(i => M[d + 'w'].x[i] - M.nose.x[i])); o.ay.push(av(i => M[d + 'w'].y[i] - M.nose.y[i])); }
-    Object.assign(m, { hipSway: o.hipSway, bowSway: o.bowSway, post: o.post, elbow: o.elbow, tilt: o.tilt, lean: o.lean, hold: o.hold });
-    if (rel.length > 1) m.anchor = [Math.hypot(sd(o.ax), sd(o.ay)) * 1000]; return m; },
-  yuzme(R, C, ev, prm) { const { M, fps } = R, m = {}, T = [], el = [];
-    for (const s of ['l', 'r']) { const e = ev.filter(k => k.side === s && k.type === 'uzanma').map(k => k.i).sort((a, b) => a - b); for (let q = 1; q < e.length; q++) { T.push((e[q] - e[q - 1]) / fps); for (let i = e[q - 1] + 1; i < e[q]; i++) { const a = M[s + 'w'].x[i - 1] - M[s + 's'].x[i - 1], b = M[s + 'w'].x[i] - M[s + 's'].x[i]; if (a > 0 && b <= 0 && M[s + 'w'].y[i] < M[s + 's'].y[i]) { el.push(180 - C[s + 'Dirsek'][i]); break; } } } }
-    m.body = [median(M.sh.x.map((v, i) => Math.atan2(M.sh.y[i] - M.hip.y[i], v - M.hip.x[i]) * DEG))]; if (T.length) { const sr = 60 / mean(T); m.sr = [sr]; if (prm.speed > 0) { m.sl = [prm.speed * 60 / sr]; m.si = [prm.speed * m.sl[0]]; } } if (el.length) m.pull = el; return m; },
-  bisiklet(R, C, ev) { const s = R.near, b = ev.filter(e => e.type === 'aon').map(e => e.i).sort((x, y) => x - y), u = ev.filter(e => e.type === 'uon').map(e => e.i), m = {}; if (!b.length) return m;
-    m.kneeBDC = b.map(i => C[s + 'Diz'][i]); if (u.length) { m.kneeTDC = u.map(i => C[s + 'Diz'][i]); m.hipTDC = u.map(i => 180 - C[s + 'Kalca'][i]); } if (b.length > 1) m.rpm = [60 * R.fps * (b.length - 1) / (b[b.length - 1] - b[0])];
-    m.torso = [90 - mean(C.govde)]; m.ankle = [quant(C[s + 'Bilek'], .97) - quant(C[s + 'Bilek'], .03)]; return m; }
+  gures(R, C, ev) { const { M, fps, H } = R, a = ev.find(e => e.type === 'baslangic')?.i, b = ev.find(e => e.type === 'bitis')?.i; if (a === undefined || b === undefined || b <= a) return {}; const v = deriv(M.sh.x, fps), at = s => Math.min(R.n - 1, a + Math.round(s * fps)), pk = argmax(v, a, b), T = trailSide(R, a);
+    return { dur: one((b - a) / fps, b), comStart: one(M.com.y[a] / H, a), comEnd: one(M.com.y[b] / H, b), hipEnd: one(M.hip.y[b] / H, b), vPeak: one(v[pk], pk), tPeak: one((pk - a) / fps, pk), v20: one(v[at(.2)], at(.2)), v25: one(v[at(.25)], at(.25)), v30: one(v[at(.3)], at(.3)), drop: one((M.com.y[a] - M.com.y[b]) * 100, b), kneeTrail: one(C[T + 'Diz'][b], b, T), kneeLead: one(C[(T === 'l' ? 'r' : 'l') + 'Diz'][b], b, T === 'l' ? 'r' : 'l'), trunkEnd: one(C.govde[b], b), disp: one(M.sh.x[b] - M.sh.x[a], b) }; },
+  okculuk(R, C, ev) { const { M, fps } = R, d = drawSide(R), b = d === 'l' ? 'r' : 'l', rel = by(ev, 'birakis'), m = {}; if (!rel.length) return m;
+    const o = {}; for (const q of ['hipSway', 'bowSway', 'post', 'elbow', 'tilt', 'lean', 'hold', 'bowArm', 'drop', 'anchor']) o[q] = L(); const ax = [], ay = [];
+    for (const e of rel) { const g = Math.round(.06 * fps), i1 = e.i - g, i0 = Math.max(0, i1 - Math.round(fps)), an = by(ev, 'ankraj').reverse().find(k => k.i < e.i), T = (i1 - i0) / fps, r = e.i, av = f => mean(M.nose.x.slice(i0, i1).map((_, k) => f(i0 + k)));
+      o.hipSway.add(path(M.hip, i0, i1) / T * 1000, i1, '', r); o.bowSway.add(path(M[b + 'w'], i0, i1) / T * 1000, i1, '', r); const p1 = Math.min(R.n, e.i + Math.round(.5 * fps)); o.post.add(path(M.hip, e.i, p1) / ((p1 - e.i) / fps) * 1000, e.i, '', r); o.drop.add((M[b + 'w'].y[i1] - Math.min(...M[b + 'w'].y.slice(e.i, Math.min(R.n, e.i + Math.round(.25 * fps))))) * 100, e.i, '', r);
+      o.elbow.add(av(i => { const w = pt(M, d + 'w', i), l = pt(M, d + 'e', i), t = pt(M, b + 'w', i); return (Math.atan2(l[1] - w[1], w[0] - l[0]) - Math.atan2(w[1] - t[1], t[0] - w[0])) * DEG; }), i1, d, r); o.bowArm.add(av(i => C[b + 'Dirsek'][i]), i1, b, r);
+      o.tilt.add(av(i => Math.atan2(M[b + 's'].y[i] - M[d + 's'].y[i], M[b + 's'].x[i] - M[d + 's'].x[i]) * DEG), i1, '', r); o.lean.add(av(i => C.govde[i]), i1, '', r); if (an) o.hold.add((e.i - an.i) / fps, an.i, '', r);
+      ax.push(av(i => M[d + 'w'].x[i] - M.nose.x[i])); ay.push(av(i => M[d + 'w'].y[i] - M.nose.y[i])); }
+    if (rel.length > 1) { const mx = mean(ax), my = mean(ay); rel.forEach((e, q) => o.anchor.add(Math.hypot(ax[q] - mx, ay[q] - my) * 1000, e.i - Math.round(.06 * fps), d, e.i)); o.anchor.total = Math.hypot(sd(ax), sd(ay)) * 1000; } if (o.hold.length > 1) { const h = o.hold.map(q => q.v); m.holdCV = one(sd(h) / mean(h) * 100, rel[0].i); }
+    return Object.assign(m, o); },
+  yuzme(R, C, ev, prm) { const { M, fps, H } = R, m = {}, st = strokes(R, ev), k = {}; for (const q of ['pull', 'cyc', 'glide', 'pullT', 'pushT', 'recT', 'reach', 'idc']) k[q] = L();
+    for (const s of ['l', 'r']) { const e = by(ev, 'uzanma', s).map(q => q.i); for (let q = 1; q < e.length; q++) k.cyc.add((e[q] - e[q - 1]) / fps, e[q - 1], s); }
+    for (const q of st) { const T = q.b - q.a; k.pull.add(180 - C[q.s + 'Dirsek'][q.p], q.p, q.s, q.a); k.glide.add((q.c - q.a) / T * 100, q.a, q.s); k.pullT.add((q.p - q.c) / T * 100, q.c, q.s, q.a); k.pushT.add((q.x - q.p) / T * 100, q.p, q.s, q.a); k.recT.add((q.b - q.x) / T * 100, q.x, q.s, q.a); k.reach.add((M[q.s + 'w'].x[q.a] - M[q.s + 's'].x[q.a]) / H * 100, q.a, q.s);
+      const o = st.filter(z => z.s !== q.s).sort((a, b) => Math.abs(a.x - q.c) - Math.abs(b.x - q.c))[0]; if (o && Math.abs(o.x - q.c) < T * .4) k.idc.add((o.x - q.c) / T * 100, q.c, q.s, q.a); }
+    const body = M.sh.x.map((v, i) => Math.atan2(M.sh.y[i] - M.hip.y[i], v - M.hip.x[i]) * DEG), md = median(body); m.body = one(md, body.reduce((a, v, i) => Math.abs(v - md) < Math.abs(body[a] - md) ? i : a, 0));
+    if (k.cyc.length) { const T = mean(k.cyc.map(q => q.v)), sr = 60 / T; m.sr = one(sr, k.cyc[0].i); if (prm.speed > 0) { m.sl = one(prm.speed * T, k.cyc[0].i); m.si = one(prm.speed * m.sl[0].v, k.cyc[0].i); } const kd = peaks(M.la.y.map((v, i) => v - M.ra.y[i]), Math.max(3, Math.round(fps * .12)), .06); if (kd.length > 2) { m.kick = one(2 * T * fps * (kd.length - 1) / (kd[kd.length - 1] - kd[0]), kd[0]); m.kickAmp = one((quant(M.la.y.map((v, i) => v - M.hip.y[i]), .95) - quant(M.la.y.map((v, i) => v - M.hip.y[i]), .05)) * 100, kd[0]); } }
+    delete k.cyc; return Object.assign(m, k); },
+  bisiklet(R, C, ev) { const { M } = R, s = R.near, b = by(ev, 'aon').map(e => e.i), u = by(ev, 'uon').map(e => e.i), m = {}; if (!b.length) return m; const L1 = (f, a) => { const l = L(); a.forEach(i => l.add(f(i), i, s)); return l; };
+    m.kneeBDC = L1(i => C[s + 'Diz'][i], b); if (u.length) { m.kneeTDC = L1(i => C[s + 'Diz'][i], u); m.hipTDC = L1(i => 180 - C[s + 'Kalca'][i], u); }
+    if (b.length > 1) { m.rpm = one(60 * R.fps * (b.length - 1) / (b[b.length - 1] - b[0]), b[0]); const an = crank(R), f = L(); for (let q = 0; q < u.length; q++) { const e = u[q + 1] ?? Math.min(R.n - 1, u[q] + Math.round(R.fps * 60 / m.rpm[0].v)); let k = -1; for (let i = u[q]; i < e; i++) if (k < 0 && an[i] >= 90 && an[i] < 180) k = i; if (k > 0) f.add((M[s + 'k'].x[k] - (M[s + 't'].x[k] * .75 + M[s + 'he'].x[k] * .25)) * 100, k, s, u[q]); } m.kneeFwd = f; m.rock = one((quant(M.hip.y, .97) - quant(M.hip.y, .03)) * 1000, b[0]); }
+    m.torso = one(90 - mean(C.govde), b[0]); m.ankle = one(quant(C[s + 'Bilek'], .97) - quant(C[s + 'Bilek'], .03), b[0]); m.elbow = one(median(C[s + 'Dirsek']), b[0], s); return m; }
 };
+const trailSide = (R, i) => R.M.la.x[i] < R.M.ra.x[i] ? 'l' : 'r';
 // Kayıt denetimi: hareket beklenen tekniğe benzemiyorsa hüküm verilmez. Eşikler çalışma varsayımıdır.
 function check(frames, R, sport, ev, m) {
   const { M, vis } = R, w = [], out = (k, lo, hi) => m[k] && (m[k].v < lo || m[k].v > hi), found = frames.filter(f => f.p).length / frames.length;
@@ -140,8 +172,9 @@ function check(frames, R, sport, ev, m) {
   return w;
 }
 function analyse(frames, fps, opt, events) {
-  const R = prepare(frames, fps, opt); if (!R) return null; const C = curves(R), ev = events || detect[opt.sport](R), raw = measure[opt.sport](R, C, ev, opt.params || {}), m = {};
-  for (const k in raw) { const a = raw[k].filter(Number.isFinite); if (a.length) m[k] = { v: mean(a), sd: sd(a), n: a.length }; }
+  const R = prepare(frames, fps, opt); if (!R) return null; const C = curves(R), ev = events || detect[opt.sport](R), raw = measure[opt.sport](R, C, ev, { mass: 70, ...opt.params }), m = {};
+  for (const k in raw) { const a = raw[k].map(q => q.v); if (a.length) m[k] = { v: raw[k].total ?? mean(a), sd: raw[k].total === undefined ? sd(a) : NaN, n: a.length, list: [...raw[k]] }; }
+  if (m.cad) m.cad.v = 60 / mean(m.cad.list.map(q => 60 / q.v));
   return { R, C, events: ev, m, warn: check(frames, R, opt.sport, ev, m) };
 }
 
@@ -162,5 +195,5 @@ const perf = {
   group(a) { const mx = mean(a.map(p => p[0])), my = mean(a.map(p => p[1])); return { mx, my, sx: sd(a.map(p => p[0])), sy: sd(a.map(p => p[1])), r: mean(a.map(p => Math.hypot(p[0] - mx, p[1] - my))) }; },
   trials(a) { const m = mean(a), s = sd(a); return { m, s, cv: s / m * 100 }; }
 };
-root.YG = { J, MP, G, mean, sd, median, quant, analyse, perf, angle3, lowpass };
+root.YG = { J, MP, G, DEG, mean, sd, median, quant, analyse, perf, angle3, lowpass, deriv, strokes, crank, by, argmax, argmin, drawSide, trailSide };
 })(typeof window !== 'undefined' ? window : globalThis);

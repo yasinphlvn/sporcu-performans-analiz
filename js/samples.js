@@ -19,27 +19,27 @@ const noise = (t, s) => Math.sin(t * 5.1 + s) * .5 + Math.sin(t * 9.7 + 2.1 * s)
 
 const make = {
   atletizm() { const fps = 100, T = .73, fr = [], n = 292;
-    const ax = [[0,.33],[.12,.05],[.24,-.24],[.36,-.47],[.46,-.52],[.58,-.28],[.72,.14],[.84,.42],[.93,.42]], ay = [[0,.075],[.12,.075],[.24,.085],[.36,.20],[.46,.42],[.58,.56],[.72,.42],[.84,.23],[.93,.12]], fa = [[0,8],[.08,0],[.22,0],[.36,-52],[.5,-85],[.65,-55],[.85,5],[.94,12]];
+    const ax = [[0,.33],[.12,.05],[.24,-.24],[.36,-.47],[.46,-.52],[.58,-.28],[.72,.14],[.84,.42],[.93,.42]], ay = [[0,.075],[.12,.075],[.24,.085],[.36,.20],[.46,.36],[.58,.46],[.72,.36],[.84,.23],[.93,.12]], fa = [[0,8],[.08,0],[.22,0],[.36,-52],[.5,-85],[.65,-55],[.85,5],[.94,12]];
     for (let i = 0; i < n; i++) { const t = i / fps, u = t / T, o = {}, hip = [0, .895 - .033 * Math.cos(4 * Math.PI * (u - .15))], lean = 7, sh = polar(hip, .5, lean); o.nose = [sh[0] + .11, sh[1] + .22];
-      for (const [s, ph, off] of [['l', 0, .012], ['r', .508, -.012]]) { const p = u + ph, a = [loop(ax, p), loop(ay, p)], h = [hip[0] + off, hip[1]], k = ik(h, a, L1, L2, 1), [he, to] = foot(k.e, loop(fa, p));
+      for (const [s, ph, off] of [['l', 0, .012], ['r', .508, -.012]]) { const p = u + ph, a = [loop(ax, p) + .012 * noise(t * .55, ph * 9), loop(ay, p) + .003 * noise(t * .6, 4 + ph * 9)], h = [hip[0] + off, hip[1]], k = ik(h, a, L1, L2, 1), [he, to] = foot(k.e, loop(fa, p));
         const sw = Math.cos(2 * Math.PI * (p - .95)), sx = [sh[0] - off, sh[1]], e = polar(sx, .3, 180 + 38 * sw + 8), w = polar(e, .25, 180 + 38 * sw - 82); Object.assign(o, { [s + 'h']: h, [s + 'k']: k.m, [s + 'a']: k.e, [s + 'he']: he, [s + 't']: to, [s + 's']: sx, [s + 'e']: e, [s + 'w']: w }); }
       fr.push({ t, p: pack(o, 640) }); }
     return { fps, frames: fr }; },
-  bisiklet() { const fps = 60, rpm = 76, n = 240, fr = [], bb = [0, .36], hip = [-.24, 1.09];
-    for (let i = 0; i < n; i++) { const t = i / fps, o = {}, lean = 47, sh = polar(hip, .5, lean), bar = [.52, 1.07]; o.nose = [sh[0] + .2, sh[1] + .15];
-      for (const [s, ph] of [['l', 0], ['r', Math.PI]]) { const th = 2 * Math.PI * rpm / 60 * t + ph, ped = [bb[0] + .17 * Math.sin(th), bb[1] + .17 * Math.cos(th)], fa = -14 - 9 * Math.sin(th + 2.4), r = fa * Math.PI / 180, an = [ped[0] - .13 * Math.cos(r) - .09 * Math.sin(r), ped[1] - .13 * Math.sin(r) + .09 * Math.cos(r)];
+  bisiklet() { const fps = 60, rpm = 76, n = 240, fr = [], bb = [0, .36], hip = [-.24, 1.076];
+    for (let i = 0; i < n; i++) { const t = i / fps, o = {}, lean = 47 + .8 * noise(t * .5, 2), sh = polar(hip, .5, lean), bar = [.52, 1.07]; o.nose = [sh[0] + .2, sh[1] + .15];
+      for (const [s, ph] of [['l', 0], ['r', Math.PI]]) { const th = 2 * Math.PI * rpm / 60 * t + ph, ped = [bb[0] + .17 * Math.sin(th), bb[1] + .17 * Math.cos(th)], fa = -14 - 9 * Math.sin(th + 2.4) + 1.6 * noise(t * .4, 3), r = fa * Math.PI / 180, an = [ped[0] - .13 * Math.cos(r) - .09 * Math.sin(r), ped[1] - .13 * Math.sin(r) + .09 * Math.cos(r)];
         const h = [hip[0], hip[1]], k = ik(h, an, L1, L2, 1), [he, to] = foot(k.e, fa), arm = ik(sh, bar, .3, .27, -1); Object.assign(o, { [s + 'h']: h, [s + 'k']: k.m, [s + 'a']: k.e, [s + 'he']: he, [s + 't']: to, [s + 's']: sh, [s + 'e']: arm.m, [s + 'w']: arm.e }); }
       fr.push({ t, p: pack(o, 640) }); }
     return { fps, frames: fr, bb, hip }; },
   yuzme() { const fps = 50, T = 1.32, n = 330, fr = [];
     const wx = [[0,.55],[.12,.5],[.3,.3],[.42,.02],[.55,-.32],[.64,-.44],[.78,-.12],[.9,.36]], wy = [[0,-.06],[.12,-.16],[.3,-.36],[.42,-.42],[.55,-.27],[.64,-.02],[.78,.27],[.9,.16]];
-    for (let i = 0; i < n; i++) { const t = i / fps, u = t / T, o = {}, tr = 11, r = tr * Math.PI / 180, hip = [-.15, 1.12 + .008 * Math.sin(4 * Math.PI * u)], sh = [hip[0] + .5 * Math.cos(r), hip[1] + .5 * Math.sin(r)]; o.nose = [sh[0] + .23, sh[1] - .01];
-      for (const [s, ph] of [['l', 0], ['r', .5]]) { const p = u + ph, w = [sh[0] + loop(wx, p), sh[1] + loop(wy, p)], rec = ((p % 1) + 1) % 1 > .62, a = ik(sh, w, .3, .27, rec ? 1 : -1);
+    for (let i = 0; i < n; i++) { const t = i / fps, u = t / T, o = {}, tr = 15, r = tr * Math.PI / 180, hip = [-.15, 1.12 + .008 * Math.sin(4 * Math.PI * u)], sh = [hip[0] + .5 * Math.cos(r), hip[1] + .5 * Math.sin(r)]; o.nose = [sh[0] + .23, sh[1] - .01];
+      for (const [s, ph] of [['l', 0], ['r', .5]]) { const p = u + ph, w = [sh[0] + loop(wx, p + .012 * noise(t * .4, ph * 7)), sh[1] + loop(wy, p) + (s === 'r' ? .035 * Math.max(0, Math.sin(2 * Math.PI * (p - .1))) : 0) + .01 * noise(t * .5, ph * 5)], rec = ((p % 1) + 1) % 1 > .62, a = ik(sh, w, .3, .27, rec ? 1 : -1);
         const kick = Math.sin(2 * Math.PI * (3 * u) + (s === 'r' ? Math.PI : 0)), th = -188 + 10 * kick, kd = polar(hip, L1, 90 + th + 0), kn = [hip[0] - L1 * Math.cos((6 + 9 * kick) * Math.PI / 180), hip[1] - L1 * Math.sin((6 + 9 * kick) * Math.PI / 180)], sg = 8 + 13 * Math.sin(2 * Math.PI * 3 * u + (s === 'r' ? Math.PI : 0) - .9), an = [kn[0] - L2 * Math.cos(sg * Math.PI / 180), kn[1] - L2 * Math.sin(sg * Math.PI / 180)];
         const fr2 = (sg + 14) * Math.PI / 180; Object.assign(o, { [s + 'h']: hip, [s + 'k']: kn, [s + 'a']: an, [s + 'he']: [an[0] - .02, an[1] + .05], [s + 't']: [an[0] - .19 * Math.cos(fr2), an[1] - .19 * Math.sin(fr2)], [s + 's']: sh, [s + 'e']: a.m, [s + 'w']: a.e }); }
       fr.push({ t, p: pack(o, 640) }); }
     return { fps, frames: fr, params: { speed: 1.38 } }; },
-  okculuk() { const fps = 50, D = 5.2, shots = 3, n = Math.round(D * shots * fps), fr = [], av = [[0, 0], [.012, -.009], [-.007, .011]];
+  okculuk() { const fps = 50, D = 5.2, shots = 3, n = Math.round(D * shots * fps), fr = [], av = [[0, 0], [.021, -.015], [-.013, .019]];
     for (let i = 0; i < n; i++) { const t = i / fps, q = Math.min(shots - 1, Math.floor(t / D)), u = t - q * D, o = {}, amp = [1, 1.7, 1.2][q], sw = .0035 * amp;
       const hip = [sw * noise(t, 1), .93], sh = [hip[0] - .02 + sw * noise(t, 2), 1.43]; o.nose = [sh[0] + .05, 1.62]; o.lh = [hip[0] + .1, .93]; o.rh = [hip[0] - .1, .93]; o.la = [.21, .08]; o.ra = [-.21, .08];
       for (const s of ['l', 'r']) { const k = ik(o[s + 'h'], o[s + 'a'], L1, L2, s === 'l' ? -1 : 1); o[s + 'k'] = k.m; o[s + 'a'] = k.e; o[s + 'he'] = [o[s + 'a'][0] - .02, .02]; o[s + 't'] = [o[s + 'a'][0] + (s === 'l' ? .08 : -.08), .01]; }
